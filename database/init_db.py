@@ -1,6 +1,5 @@
 import sqlite3
-import json
-import log_in
+from database import log_in
 
 user_id = log_in.user()
 
@@ -148,6 +147,7 @@ def insert_data(c,conn,user_id):
     BEGIN
     INSERT INTO recoding_history(user_id, trigger_messages) VALUES ({user_id}, 'adding ' || New.role_name || ' to the role table');
     END;
+    PRAGMA foreign_keys = OFF;
     """)
     while True:
         try:

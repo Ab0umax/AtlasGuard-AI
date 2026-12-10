@@ -1,4 +1,5 @@
-import init_db , log_in
+import init_db
+from database import log_in
 
 db = init_db
 db.connect_db()
