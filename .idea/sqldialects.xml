@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="SqlDialectMappings">
+    <file url="file://$APPLICATION_CONFIG_DIR$/consoles/db/61f37f6d-ce12-4db8-b43c-01bf142fee83/console.sql" dialect="SQLite" />
     <file url="file://$PROJECT_DIR$/database/init_db.py" dialect="GenericSQL" />
   </component>
 </project>

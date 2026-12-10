@@ -1,16 +1,17 @@
 import sqlite3
-from database import log_in
-
-user_id = log_in.user()
+import log_in
+import  json
+from utils import serial_generator
+from utils import qr_generator
 
 def connect_db():
     conn = sqlite3.connect('cityguard_database.db')
     c = conn.cursor()
     c.execute('PRAGMA foreign_keys = ON;')
     return c,conn
-(c,conn)= connect_db()
 
-def create_table(c, conn):
+def create_table():
+    (c,conn) = connect_db()
     c.executescript("""
         PRAGMA foreign_keys = ON;
         CREATE TABLE IF NOT EXISTS access (
@@ -31,7 +32,7 @@ def create_table(c, conn):
             sex VARCHAR(1) NOT NULL CHECK (sex IN ('M', 'F')),
             CIN VARCHAR(8) NOT NULL UNIQUE,
             email VARCHAR(50) UNIQUE CHECK (email LIKE '%@%'),
-            phone_number DECIMAL(10,0) UNIQUE,
+            phone_number VARCHAR(10) UNIQUE,
             birth_date DATE CHECK (birth_date < CURRENT_TIMESTAMP),
             qr_code TEXT UNIQUE NOT NULL,
             photo_url TEXT UNIQUE,
@@ -132,10 +133,11 @@ def create_table(c, conn):
     """)
     conn.commit()
 
-def insert_data(c,conn,user_id):
+def insert_data(c,conn):
     print("---Starting insert data---\n"
           "Supported insert types:\n"
           "single record, multiple records, or a file.\n")
+    user_id = log_in.user()
     c.executescript(f"""
     CREATE TRIGGER IF NOT EXISTS adding_access
     AFTER INSERT ON access
@@ -147,7 +149,6 @@ def insert_data(c,conn,user_id):
     BEGIN
     INSERT INTO recoding_history(user_id, trigger_messages) VALUES ({user_id}, 'adding ' || New.role_name || ' to the role table');
     END;
-    PRAGMA foreign_keys = OFF;
     """)
     while True:
         try:
@@ -159,35 +160,124 @@ def insert_data(c,conn,user_id):
                                        "Enter the number of your choice: "))
             if inserting_type == 0:
                 break
-            if inserting_type == 1:
+            elif inserting_type == 1:
                 while True:
-                    try:
-                        record_type = int(input("What is the record you want to insert?\n"
-                                       "1. Record access level.\n"
-                                       "2. Record operation role.\n"
-                                       "3. Record system user.\n"
-                                       "4. Record surveillance camera.\n"
-                                       "5. Record system event.\n"
-                                       "6. Record citizen.\n"
-                                       "7. Record vehicle.\n"
-                                       "8. Record security case.\n"
-                                       "9. Record target tracking log.\n"
-                                       "10. Record case event link.\n"
-                                       "0. Exit.\n"))
-                        if record_type == 0:
-                            break
-                        if record_type == 1:
-                            access_name = input("What is the name of the access level you want to add?\n\t")
+                    record_type = int(input("What is the record you want to insert?\n"
+                                   "1. Record access level.\n"
+                                   "2. Record operation role.\n"
+                                   "3. Record system user.\n"
+                                   "4. Record surveillance camera.\n"
+                                    "5. Record system event.\n"
+                                   "6. Record citizen.\n"
+                                   "7. Record vehicle.\n"
+                                   "8. Record security case.\n"
+                                   "9. Record target tracking log.\n"
+                                   "10. Record case event link.\n"
+                                   "0. Exit.\n"))
+                    if record_type == 0:
+                        break
+                    elif record_type == 1:
+                        access_name = input("What is the name of the access level you want to add?\n\t")
+                        print("Recording ...")
+                        c.execute('INSERT INTO access(access_name) VALUES (?);', (access_name,))
+                        print("The access level added.\n")
+                    elif record_type == 2:
+                        role_name = input("What is the new role you want to add?\n\t")
+                        print("Recording ...")
+                        c.execute('INSERT INTO role(role_name) VALUES (?);', (role_name,))
+                        print("The new role added.\n")
+                    elif record_type == 3:
+                        while True:
+                            while True:
+                                u_access_id =int(input("What is the new user\'s access ID?\n\t"))
+                                c.execute('SELECT access_name FROM access WHERE access_id = (?);', (u_access_id,))
+                                rows = c.fetchone()
+                                u_access_name = rows[0]
+                                if rows is not None:
+                                    break
+                                else:
+                                    print("Access ID not found.\n"
+                                           "Try again.\n")
+                                    continue
+                            print("creating the user\'s serial number ...")
+                            while True:
+                                u_serial_number = serial_generator.u_serial_number(u_access_name,u_access_id)
+                                c.execute('SELECT * FROM users WHERE serial_number = (?);', (u_serial_number,))
+                                rows = c.fetchone()
+                                if rows is None:
+                                    break
+                                else:
+                                    continue
+                            while True:
+                                u_role_id =input("What is the new user\'s role?\n\t")
+                                c.execute('SELECT role_name FROM role WHERE role_id = (?);', (u_role_id,))
+                                rows = c.fetchone()
+                                u_role_name = rows[0]
+                                if rows is not None:
+                                   break
+                                else:
+                                    print("Role ID not found.\n"
+                                          "Try again.\n")
+                                    continue
+                            u_first_name =input("What is the new user\'s first name?\n\t")
+                            u_last_name =input("What is the new user\'s last name?\n\t")
+                            while True :
+                                u_sex =input("What is the new user\'s gender (Male \'M\' or Female \'F\')?\n\t").upper()
+                                if u_sex in ("M","F"):
+                                    break
+                                else:
+                                    print("Gender not recognized please use \'M\' for the Male and \'F\' for Fame.\n")
+                                    continue
+                            while True:
+                                u_cin =input("What is the new user's CIN?\n\t")
+                                c.execute('SELECT * FROM users WHERE CIN = (?);', (u_cin,))
+                                rows = c.fetchone()
+                                if rows is None:
+                                    break
+                                else:
+                                    print("This CIN registered for another user.\n"
+                                           "Try again.\n")
+                                    continue
+                            while True:
+                                u_email = input("What is the new user's email?\n\t")
+                                c.execute('SELECT * FROM users WHERE email = (?);', (u_email,))
+                                if rows is None:
+                                    break
+                                else:
+                                    print("This e-mail registered for another user.\n"
+                                           "Try again.\n")
+                                    continue
+                            while True:
+                                u_phone_number =input("What is the new user's phone number?\n\t")
+                                c.execute('SELECT * FROM users WHERE phone_number = (?);', (u_phone_number,))
+                                rows = c.fetchone()
+                                if rows is None:
+                                    break
+                                else:
+                                    print("This phone number registered for another user.\n"
+                                           "Try again.\n")
+                                    continue
+                            u_birth_date = input("What is the new user\'s birth date?(use yyyy-mm-dd forme)\n\t")
+                            while True:
+                                u_photo_url =input("What is the new user's photo URL?\n\t")
+                                c.execute('SELECT * FROM users WHERE photo_url = (?);', (u_photo_url,))
+                                rows = c.fetchone()
+                                if rows is None:
+                                    break
+                                else:
+                                    print("This photo registered for another user.\n"
+                                           "Try again.\n")
+                                    continue
+                            u_assigned_at =input("What is the new user\'s assigned date?(use yyyy-mm-dd forme)\t")
+                            u_role_assigned_at = input("What is the new user's role assigned date?(use yyyy-mm-dd forme)\n\t")
+                            print("Creating the user\'s QR code...")
+                            u_qr_code = qr_generator.u_qr_generator(u_serial_number,u_access_name,u_role_name,u_first_name,u_last_name,
+                                        u_sex,u_cin,u_email,u_phone_number,u_birth_date,u_photo_url,u_assigned_at,u_role_assigned_at)
+                            new_user = (u_serial_number,u_access_id,u_role_id,u_first_name,u_last_name,
+                                        u_sex,u_cin,u_email,u_phone_number,u_birth_date,u_qr_code,u_photo_url,u_assigned_at,u_role_assigned_at)
                             print("Recording ...")
-                            c.execute('INSERT INTO access(access_name) VALUES (?);', (access_name,))
-                            print("The access level added.\n")
-                        if record_type == 2:
-                            role_name = input("What is the new role you want to add?\n\t")
-                            print("Recording ...")
-                            c.execute('INSERT INTO role(role_name) VALUES (?);', (role_name,))
-                            print("The new role added.\n")
-                    except ValueError:
-                        print("Invalid input. Please try again.\n")
+                            c.execute('INSERT INTO users(serial_number,access_id,role_id,first_name,last_name,sex,CIN,email,phone_number,birth_date,qr_code,photo_url,assigned_at,role_assigned_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?);', new_user)
+                            print("The new user added.\n")
         except ValueError:
             print("Please enter a valid input.")
     conn.commit()
