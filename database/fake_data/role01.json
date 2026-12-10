@@ -1,0 +1,22 @@
+[
+  {
+    "role_id": 1,
+    "role_name": "Patrol Officer"
+  },
+  {
+    "role_id": 2,
+    "role_name": "Traffic Analyst"
+  },
+  {
+    "role_id": 3,
+    "role_name": "Intelligence Analyst"
+  },
+  {
+    "role_id": 4,
+    "role_name": "Case Supervisor"
+  },
+  {
+    "role_id": 5,
+    "role_name": "System Operator"
+  }
+]

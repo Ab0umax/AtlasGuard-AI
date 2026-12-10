@@ -1,0 +1,434 @@
+[
+  {
+    "case_id": 1,
+    "sequence_number": 1,
+    "logged_at": "2026-11-23 18:33:38",
+    "location": "Route de Malabata",
+    "predicted_zone": "Malabata",
+    "observation_note": "Target stationary for about 20 minutes near the junction."
+  },
+  {
+    "case_id": 1,
+    "sequence_number": 2,
+    "logged_at": "2026-11-23 20:43:38",
+    "location": "Boulevard Mohammed VI, Tangier",
+    "predicted_zone": "Tanger Centre-Ville",
+    "observation_note": "Movement pattern consistent with previous checkpoints."
+  },
+  {
+    "case_id": 1,
+    "sequence_number": 3,
+    "logged_at": "2026-11-24 03:31:38",
+    "location": "Boulevard Mohammed VI, Tangier",
+    "predicted_zone": "Tanger Centre-Ville",
+    "observation_note": "Target detected on camera heading toward the city centre."
+  },
+  {
+    "case_id": 1,
+    "sequence_number": 4,
+    "logged_at": "2026-11-24 13:49:38",
+    "location": "Rue de la Liberte, Tangier",
+    "predicted_zone": "Tanger Centre-Ville",
+    "observation_note": "Target stationary for about 20 minutes near the junction."
+  },
+  {
+    "case_id": 1,
+    "sequence_number": 5,
+    "logged_at": "2026-11-24 16:01:38",
+    "location": "Boukhalef, Tangier",
+    "predicted_zone": "Boukhalef",
+    "observation_note": "Target moved toward the outskirts; follow-up requested."
+  },
+  {
+    "case_id": 1,
+    "sequence_number": 6,
+    "logged_at": "2026-11-24 21:56:38",
+    "location": "Port de Tanger Ville",
+    "predicted_zone": "Zone Portuaire",
+    "observation_note": "Target re-detected after a gap of several hours."
+  },
+  {
+    "case_id": 2,
+    "sequence_number": 1,
+    "logged_at": "2026-10-14 12:58:09",
+    "location": "Corniche Ain Diab",
+    "predicted_zone": "Ain Diab",
+    "observation_note": "Movement pattern consistent with previous checkpoints."
+  },
+  {
+    "case_id": 2,
+    "sequence_number": 2,
+    "logged_at": "2026-10-15 15:57:09",
+    "location": "Casa Voyageurs Station",
+    "predicted_zone": "Quartier Gare",
+    "observation_note": "Movement pattern consistent with previous checkpoints."
+  },
+  {
+    "case_id": 2,
+    "sequence_number": 3,
+    "logged_at": "2026-10-16 02:14:09",
+    "location": "Casa Voyageurs Station",
+    "predicted_zone": "Quartier Gare",
+    "observation_note": "Brief stop observed, then movement continued east."
+  },
+  {
+    "case_id": 2,
+    "sequence_number": 4,
+    "logged_at": "2026-10-16 08:36:09",
+    "location": "Ain Sebaa Industrial Zone",
+    "predicted_zone": "Ain Sebaa",
+    "observation_note": "Target detected on camera heading toward the city centre."
+  },
+  {
+    "case_id": 2,
+    "sequence_number": 5,
+    "logged_at": "2026-10-17 03:27:09",
+    "location": "Ain Sebaa Industrial Zone",
+    "predicted_zone": "Ain Sebaa",
+    "observation_note": "Target stationary for about 20 minutes near the junction."
+  },
+  {
+    "case_id": 3,
+    "sequence_number": 1,
+    "logged_at": "2026-09-28 12:42:39",
+    "location": "Mesnana, Tangier",
+    "predicted_zone": "Mesnana",
+    "observation_note": "Target left the previous zone via the main boulevard."
+  },
+  {
+    "case_id": 3,
+    "sequence_number": 2,
+    "logged_at": "2026-09-29 13:15:39",
+    "location": "Gare de Tanger Ville",
+    "predicted_zone": "Quartier de la Gare",
+    "observation_note": "Target re-detected after a gap of several hours."
+  },
+  {
+    "case_id": 3,
+    "sequence_number": 3,
+    "logged_at": "2026-09-30 14:13:39",
+    "location": "Corniche de Tanger",
+    "predicted_zone": "Corniche / Marshan",
+    "observation_note": "Target detected on camera heading toward the city centre."
+  },
+  {
+    "case_id": 3,
+    "sequence_number": 4,
+    "logged_at": "2026-10-01 06:53:39",
+    "location": "Souani, Tangier",
+    "predicted_zone": "Souani",
+    "observation_note": "Brief stop observed, then movement continued east."
+  },
+  {
+    "case_id": 4,
+    "sequence_number": 1,
+    "logged_at": "2026-12-03 22:06:03",
+    "location": "Mesnana, Tangier",
+    "predicted_zone": "Mesnana",
+    "observation_note": "Target entered a commercial area on foot / by vehicle."
+  },
+  {
+    "case_id": 4,
+    "sequence_number": 2,
+    "logged_at": "2026-12-04 05:00:03",
+    "location": "Grand Socco, Tangier",
+    "predicted_zone": "Medina / Grand Socco",
+    "observation_note": "Target entered a commercial area on foot / by vehicle."
+  },
+  {
+    "case_id": 4,
+    "sequence_number": 3,
+    "logged_at": "2026-12-04 13:00:03",
+    "location": "Gare de Tanger Ville",
+    "predicted_zone": "Quartier de la Gare",
+    "observation_note": "Target left the previous zone via the main boulevard."
+  },
+  {
+    "case_id": 4,
+    "sequence_number": 4,
+    "logged_at": "2026-12-04 18:47:03",
+    "location": "Boulevard Mohammed VI, Tangier",
+    "predicted_zone": "Tanger Centre-Ville",
+    "observation_note": "Possible meeting with another vehicle or person noted."
+  },
+  {
+    "case_id": 4,
+    "sequence_number": 5,
+    "logged_at": "2026-12-05 07:34:03",
+    "location": "Avenue des FAR, Tangier",
+    "predicted_zone": "Tanger Centre-Ville",
+    "observation_note": "Movement pattern consistent with previous checkpoints."
+  },
+  {
+    "case_id": 4,
+    "sequence_number": 6,
+    "logged_at": "2026-12-05 18:32:03",
+    "location": "Corniche de Tanger",
+    "predicted_zone": "Corniche / Marshan",
+    "observation_note": "Possible meeting with another vehicle or person noted."
+  },
+  {
+    "case_id": 5,
+    "sequence_number": 1,
+    "logged_at": "2026-11-24 21:25:37",
+    "location": "Avenue Mohammed V, Rabat",
+    "predicted_zone": "Agdal / Centre",
+    "observation_note": "Target seen near a transport hub, direction unclear."
+  },
+  {
+    "case_id": 5,
+    "sequence_number": 2,
+    "logged_at": "2026-11-25 06:45:37",
+    "location": "Avenue Hassan II, Rabat",
+    "predicted_zone": "Hassan",
+    "observation_note": "Target detected on camera heading toward the city centre."
+  },
+  {
+    "case_id": 5,
+    "sequence_number": 3,
+    "logged_at": "2026-11-25 17:08:37",
+    "location": "Avenue Hassan II, Rabat",
+    "predicted_zone": "Hassan",
+    "observation_note": "Target stationary for about 20 minutes near the junction."
+  },
+  {
+    "case_id": 5,
+    "sequence_number": 4,
+    "logged_at": "2026-11-25 21:35:37",
+    "location": "Bd Al Amir Fal Ould Oumeir, Rabat",
+    "predicted_zone": "Agdal",
+    "observation_note": "Brief stop observed, then movement continued east."
+  },
+  {
+    "case_id": 5,
+    "sequence_number": 5,
+    "logged_at": "2026-11-26 02:53:37",
+    "location": "Gare Rabat Ville",
+    "predicted_zone": "Quartier de la Gare",
+    "observation_note": "Movement pattern consistent with previous checkpoints."
+  },
+  {
+    "case_id": 6,
+    "sequence_number": 1,
+    "logged_at": "2026-11-21 10:56:10",
+    "location": "Port de Tanger Ville",
+    "predicted_zone": "Zone Portuaire",
+    "observation_note": "Possible meeting with another vehicle or person noted."
+  },
+  {
+    "case_id": 6,
+    "sequence_number": 2,
+    "logged_at": "2026-11-21 22:21:10",
+    "location": "Gare de Tanger Ville",
+    "predicted_zone": "Quartier de la Gare",
+    "observation_note": "Target stationary for about 20 minutes near the junction."
+  },
+  {
+    "case_id": 6,
+    "sequence_number": 3,
+    "logged_at": "2026-11-22 02:33:10",
+    "location": "Souani, Tangier",
+    "predicted_zone": "Souani",
+    "observation_note": "Target left the previous zone via the main boulevard."
+  },
+  {
+    "case_id": 6,
+    "sequence_number": 4,
+    "logged_at": "2026-11-22 05:07:10",
+    "location": "Boulevard Mohammed VI, Tangier",
+    "predicted_zone": "Tanger Centre-Ville",
+    "observation_note": "Movement pattern consistent with previous checkpoints."
+  },
+  {
+    "case_id": 6,
+    "sequence_number": 5,
+    "logged_at": "2026-11-22 14:39:10",
+    "location": "Avenue des FAR, Tangier",
+    "predicted_zone": "Tanger Centre-Ville",
+    "observation_note": "Possible meeting with another vehicle or person noted."
+  },
+  {
+    "case_id": 6,
+    "sequence_number": 6,
+    "logged_at": "2026-11-23 03:07:10",
+    "location": "Corniche de Tanger",
+    "predicted_zone": "Corniche / Marshan",
+    "observation_note": "Target stationary for about 20 minutes near the junction."
+  },
+  {
+    "case_id": 6,
+    "sequence_number": 7,
+    "logged_at": "2026-11-23 11:05:10",
+    "location": "Avenue des FAR, Tangier",
+    "predicted_zone": "Tanger Centre-Ville",
+    "observation_note": "Possible meeting with another vehicle or person noted."
+  },
+  {
+    "case_id": 7,
+    "sequence_number": 1,
+    "logged_at": "2026-11-24 01:12:02",
+    "location": "Place de France, Tangier",
+    "predicted_zone": "Tanger Centre-Ville",
+    "observation_note": "Target seen near a transport hub, direction unclear."
+  },
+  {
+    "case_id": 7,
+    "sequence_number": 2,
+    "logged_at": "2026-11-24 07:43:02",
+    "location": "Souani, Tangier",
+    "predicted_zone": "Souani",
+    "observation_note": "Target seen near a transport hub, direction unclear."
+  },
+  {
+    "case_id": 7,
+    "sequence_number": 3,
+    "logged_at": "2026-11-24 17:02:02",
+    "location": "Avenue des FAR, Tangier",
+    "predicted_zone": "Tanger Centre-Ville",
+    "observation_note": "Target seen near a transport hub, direction unclear."
+  },
+  {
+    "case_id": 7,
+    "sequence_number": 4,
+    "logged_at": "2026-11-24 22:02:02",
+    "location": "Boukhalef, Tangier",
+    "predicted_zone": "Boukhalef",
+    "observation_note": "Possible meeting with another vehicle or person noted."
+  },
+  {
+    "case_id": 7,
+    "sequence_number": 5,
+    "logged_at": "2026-11-25 07:27:02",
+    "location": "Avenue des FAR, Tangier",
+    "predicted_zone": "Tanger Centre-Ville",
+    "observation_note": "Possible meeting with another vehicle or person noted."
+  },
+  {
+    "case_id": 8,
+    "sequence_number": 1,
+    "logged_at": "2026-11-23 05:05:07",
+    "location": "Gare de Marrakech",
+    "predicted_zone": "Quartier de la Gare",
+    "observation_note": "Movement pattern consistent with previous checkpoints."
+  },
+  {
+    "case_id": 8,
+    "sequence_number": 2,
+    "logged_at": "2026-11-23 08:39:07",
+    "location": "Gueliz Boulevard Mohammed V",
+    "predicted_zone": "Gueliz",
+    "observation_note": "Target stationary for about 20 minutes near the junction."
+  },
+  {
+    "case_id": 8,
+    "sequence_number": 3,
+    "logged_at": "2026-11-23 10:57:07",
+    "location": "Gueliz Boulevard Mohammed V",
+    "predicted_zone": "Gueliz",
+    "observation_note": "Target detected on camera heading toward the city centre."
+  },
+  {
+    "case_id": 8,
+    "sequence_number": 4,
+    "logged_at": "2026-11-23 14:02:07",
+    "location": "Sidi Youssef Ben Ali, Marrakesh",
+    "predicted_zone": "Sidi Youssef Ben Ali",
+    "observation_note": "Target stationary for about 20 minutes near the junction."
+  },
+  {
+    "case_id": 8,
+    "sequence_number": 5,
+    "logged_at": "2026-11-23 18:02:07",
+    "location": "Avenue Mohammed VI, Marrakesh",
+    "predicted_zone": "Hivernage / Gueliz",
+    "observation_note": "Target entered a commercial area on foot / by vehicle."
+  },
+  {
+    "case_id": 8,
+    "sequence_number": 6,
+    "logged_at": "2026-11-24 02:18:07",
+    "location": "Gueliz Boulevard Mohammed V",
+    "predicted_zone": "Gueliz",
+    "observation_note": "Target detected on camera heading toward the city centre."
+  },
+  {
+    "case_id": 8,
+    "sequence_number": 7,
+    "logged_at": "2026-11-24 04:55:07",
+    "location": "Place Jemaa el-Fna",
+    "predicted_zone": "Medina",
+    "observation_note": "Target re-detected after a gap of several hours."
+  },
+  {
+    "case_id": 9,
+    "sequence_number": 1,
+    "logged_at": "2026-10-27 13:55:22",
+    "location": "Bab Boujloud, Fes",
+    "predicted_zone": "Fes el-Bali",
+    "observation_note": "Brief stop observed, then movement continued east."
+  },
+  {
+    "case_id": 9,
+    "sequence_number": 2,
+    "logged_at": "2026-10-27 18:58:22",
+    "location": "Narjiss, Fes",
+    "predicted_zone": "Narjiss",
+    "observation_note": "Possible meeting with another vehicle or person noted."
+  },
+  {
+    "case_id": 9,
+    "sequence_number": 3,
+    "logged_at": "2026-10-29 03:39:22",
+    "location": "Avenue Hassan II, Fes",
+    "predicted_zone": "Ville Nouvelle",
+    "observation_note": "Movement pattern consistent with previous checkpoints."
+  },
+  {
+    "case_id": 10,
+    "sequence_number": 1,
+    "logged_at": "2026-11-29 01:47:52",
+    "location": "Rue de la Liberte, Tangier",
+    "predicted_zone": "Tanger Centre-Ville",
+    "observation_note": "Target left the previous zone via the main boulevard."
+  },
+  {
+    "case_id": 10,
+    "sequence_number": 2,
+    "logged_at": "2026-11-29 14:27:52",
+    "location": "Corniche de Tanger",
+    "predicted_zone": "Corniche / Marshan",
+    "observation_note": "Target entered a commercial area on foot / by vehicle."
+  },
+  {
+    "case_id": 10,
+    "sequence_number": 3,
+    "logged_at": "2026-11-30 01:09:52",
+    "location": "Route de Malabata",
+    "predicted_zone": "Malabata",
+    "observation_note": "Target seen near a transport hub, direction unclear."
+  },
+  {
+    "case_id": 10,
+    "sequence_number": 4,
+    "logged_at": "2026-11-30 03:47:52",
+    "location": "Port de Tanger Ville",
+    "predicted_zone": "Zone Portuaire",
+    "observation_note": "Movement pattern consistent with previous checkpoints."
+  },
+  {
+    "case_id": 10,
+    "sequence_number": 5,
+    "logged_at": "2026-11-30 14:00:52",
+    "location": "Boukhalef, Tangier",
+    "predicted_zone": "Boukhalef",
+    "observation_note": "Brief stop observed, then movement continued east."
+  },
+  {
+    "case_id": 10,
+    "sequence_number": 6,
+    "logged_at": "2026-11-30 20:56:52",
+    "location": "Gare de Tanger Ville",
+    "predicted_zone": "Quartier de la Gare",
+    "observation_note": "Target seen near a transport hub, direction unclear."
+  }
+]

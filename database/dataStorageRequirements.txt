@@ -1,0 +1,52 @@
+####CITYGUARD AI — Data Storage Requirements
+
+
+Phase 1: Entities & Attributes
+Access Levels (access)
+The system's permissions are organized into access levels. Each access level is identified by a unique access_id and has an access_name.
+
+Roles (role)
+The system divides operational responsibilities into roles. Each role is identified by a unique role_id and has a role_name.
+
+System Users (users)
+The system is operated by authorized users. Each user is identified by a unique user_id and a formatted serial_number (composed of their access code and unique ID). For each user, the system stores their first_name, last_name, birth_date, sex, CIN, email, phone_number, assigned_at (date of assigning access), role_assigned_at (date of assigning role), qr_code, and a photo_url (reference to their photo).
+
+Citizens (citizen)
+The system maintains a registry of citizens. Each citizen is identified by a unique Citizen_id (citizen_id) and has a first_name, last_name, birth_date, sex, address, cin, vitality status (is_alive), qr_code, administration_status, phone_number, and email.
+
+Vehicles (vehicle)
+The system tracks registered vehicles. Each vehicle is identified by a unique vehicle_id, a unique plate_number, and a system serial_number (composed of vehicle type, model, manufacture date, and plate number). Additionally, the system stores the vehicle's vehicle_type, brand, model, color, manufacture_year (model creation date), ownership_start_date, ownership_end_date, and decommission_date (date it stopped being used).
+
+Surveillance Cameras (camera)
+The system utilizes surveillance cameras for field observation. Each camera is identified by a unique camera_id and a hardware serial_number. It also stores the model_name, location_name, geographic coordinates (latitude and longitude), operational_status, and live stream_url.
+
+System Events (event)
+The system receives alerts and events from the AI detection engine (via camera), the web portal (Website), or manual entry by an authorized user (users). Each event is identified by a unique event_id and records the source_type (camera, website, or manual), event_name, exact event_timestamp, AI confidence_score, review_status, camera_id, record_by_user_id, and recorded_at.
+
+Security Cases (security_case)
+The system manages active security investigations and target tracking. Each security case is identified by a unique case_id and stores the target_type (e.g., citizen or vehicle), citizen_id, vehicle_id, target_name, case_description, last_know_location (or live location), predicted_zone, and current case_status.
+
+Weak Entity — Target Tracking Log (target_log)
+A security_case may have multiple sequential target_log entries recording movement checkpoints over time. target_log is a weak entity dependent on its owning security_case for identification (using a composite primary key of case_id and sequence_number within that case) and stores logged_at, location, predicted_zone, and observation_note.
+
+Associative Entity — Case Events (case_event)
+A security_case may be associated with multiple event records over time (and an event may be linked to security cases). case_event links case_id and event_id (composite primary key (case_id, event_id)) and stores linked_at and relevance_note.
+
+Phase 2: Relationships & Attributes
+users and access (1:N)
+Each users record may reference an access level via access_id (with ON DELETE SET NULL), while a single access level may be granted to multiple users records at the same time. The system may record assigned_at (the date/time when the access level was assigned to the user).
+
+role and users (1:N)
+Each users record may reference a role via role_id (with ON DELETE SET NULL), while a single role may be assigned to multiple users records. The system may record role_assigned_at to track when the role was assigned.
+
+citizen and vehicle (1:N Optional)
+A citizen may own zero, one, or multiple vehicle records, while each vehicle references a citizen via citizen_id (with ON DELETE SET NULL). For each ownership relationship, the system may track ownership_start_date and ownership_end_date.
+
+camera and event (1:N Optional) & users and event (1:N Optional)
+A single camera may generate multiple event records via camera_id (with ON DELETE SET NULL), and an event originating from a camera comes from at most one camera. An event may also reference a users record via record_by_user_id (users.user_id, with ON DELETE SET NULL) and record recorded_at.
+
+security_case, Targets (citizen / vehicle), and event (case_event)
+Each security_case may link to a citizen via citizen_id and/or a vehicle via vehicle_id (alongside target_type and target_name), and a single security_case may be associated with multiple event records over time through case_event (case_id, event_id). The system records linked_at and relevance_note when associating an event with a security_case.
+
+security_case and target_log (Weak / Identifying Relationship 1:N)
+Each target_log entry belongs strictly to one owning security_case via case_id (part of primary key (case_id, sequence_number)) and cannot exist independently without its parent case, while one security_case may accumulate multiple target_log records over time.

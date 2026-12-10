@@ -1,0 +1,272 @@
+[
+  {
+    "case_id": 1,
+    "event_id": 6,
+    "linked_at": "2026-09-25 03:18:46",
+    "relevance_note": "Violation recorded for the target vehicle."
+  },
+  {
+    "case_id": 1,
+    "event_id": 13,
+    "linked_at": "2026-10-07 10:51:03",
+    "relevance_note": "Vehicle seen in the same zone as earlier detections."
+  },
+  {
+    "case_id": 1,
+    "event_id": 34,
+    "linked_at": "2026-11-16 18:13:55",
+    "relevance_note": "Camera detection matches the target plate."
+  },
+  {
+    "case_id": 1,
+    "event_id": 41,
+    "linked_at": "2026-11-21 13:13:03",
+    "relevance_note": "Camera detection matches the target plate."
+  },
+  {
+    "case_id": 1,
+    "event_id": 42,
+    "linked_at": "2026-11-24 19:22:49",
+    "relevance_note": "Same corridor as the previous checkpoint."
+  },
+  {
+    "case_id": 2,
+    "event_id": 3,
+    "linked_at": "2026-09-22 20:08:34",
+    "relevance_note": "Reported in the same zone as the target's last location."
+  },
+  {
+    "case_id": 2,
+    "event_id": 15,
+    "linked_at": "2026-10-15 03:11:17",
+    "relevance_note": "Reported in the same zone as the target's last location."
+  },
+  {
+    "case_id": 2,
+    "event_id": 21,
+    "linked_at": "2026-10-20 18:48:03",
+    "relevance_note": "Reported in the same zone as the target's last location."
+  },
+  {
+    "case_id": 2,
+    "event_id": 31,
+    "linked_at": "2026-11-12 21:41:37",
+    "relevance_note": "Activity consistent with the target's known movement."
+  },
+  {
+    "case_id": 3,
+    "event_id": 15,
+    "linked_at": "2026-10-15 06:07:17",
+    "relevance_note": "Camera detection matches the target plate."
+  },
+  {
+    "case_id": 3,
+    "event_id": 20,
+    "linked_at": "2026-10-20 15:49:25",
+    "relevance_note": "Vehicle seen in the same zone as earlier detections."
+  },
+  {
+    "case_id": 3,
+    "event_id": 21,
+    "linked_at": "2026-10-20 08:16:03",
+    "relevance_note": "Vehicle seen in the same zone as earlier detections."
+  },
+  {
+    "case_id": 3,
+    "event_id": 42,
+    "linked_at": "2026-11-25 11:55:49",
+    "relevance_note": "Vehicle seen in the same zone as earlier detections."
+  },
+  {
+    "case_id": 3,
+    "event_id": 51,
+    "linked_at": "2026-12-09 18:12:59",
+    "relevance_note": "Camera detection matches the target plate."
+  },
+  {
+    "case_id": 4,
+    "event_id": 19,
+    "linked_at": "2026-10-17 06:28:02",
+    "relevance_note": "Citizen report possibly related to the target."
+  },
+  {
+    "case_id": 4,
+    "event_id": 31,
+    "linked_at": "2026-11-12 23:05:37",
+    "relevance_note": "Citizen report possibly related to the target."
+  },
+  {
+    "case_id": 4,
+    "event_id": 32,
+    "linked_at": "2026-11-14 16:41:42",
+    "relevance_note": "Citizen report possibly related to the target."
+  },
+  {
+    "case_id": 4,
+    "event_id": 49,
+    "linked_at": "2026-12-05 06:31:59",
+    "relevance_note": "Manual observation corroborates tracking data."
+  },
+  {
+    "case_id": 5,
+    "event_id": 5,
+    "linked_at": "2026-09-23 12:39:19",
+    "relevance_note": "Violation recorded for the target vehicle."
+  },
+  {
+    "case_id": 5,
+    "event_id": 20,
+    "linked_at": "2026-10-19 22:10:25",
+    "relevance_note": "Same corridor as the previous checkpoint."
+  },
+  {
+    "case_id": 5,
+    "event_id": 23,
+    "linked_at": "2026-10-22 04:06:00",
+    "relevance_note": "Camera detection matches the target plate."
+  },
+  {
+    "case_id": 5,
+    "event_id": 31,
+    "linked_at": "2026-11-12 21:29:37",
+    "relevance_note": "Vehicle seen in the same zone as earlier detections."
+  },
+  {
+    "case_id": 6,
+    "event_id": 8,
+    "linked_at": "2026-09-28 00:07:53",
+    "relevance_note": "Violation recorded for the target vehicle."
+  },
+  {
+    "case_id": 6,
+    "event_id": 16,
+    "linked_at": "2026-10-14 23:19:23",
+    "relevance_note": "Violation recorded for the target vehicle."
+  },
+  {
+    "case_id": 6,
+    "event_id": 32,
+    "linked_at": "2026-11-13 17:40:42",
+    "relevance_note": "Vehicle seen in the same zone as earlier detections."
+  },
+  {
+    "case_id": 6,
+    "event_id": 50,
+    "linked_at": "2026-12-06 02:27:57",
+    "relevance_note": "Camera detection matches the target plate."
+  },
+  {
+    "case_id": 7,
+    "event_id": 3,
+    "linked_at": "2026-09-22 20:27:34",
+    "relevance_note": "Manual observation corroborates tracking data."
+  },
+  {
+    "case_id": 7,
+    "event_id": 36,
+    "linked_at": "2026-11-16 17:30:13",
+    "relevance_note": "Citizen report possibly related to the target."
+  },
+  {
+    "case_id": 7,
+    "event_id": 41,
+    "linked_at": "2026-11-20 21:40:03",
+    "relevance_note": "Reported in the same zone as the target's last location."
+  },
+  {
+    "case_id": 7,
+    "event_id": 44,
+    "linked_at": "2026-11-26 12:42:10",
+    "relevance_note": "Manual observation corroborates tracking data."
+  },
+  {
+    "case_id": 7,
+    "event_id": 47,
+    "linked_at": "2026-12-01 23:05:21",
+    "relevance_note": "Manual observation corroborates tracking data."
+  },
+  {
+    "case_id": 8,
+    "event_id": 9,
+    "linked_at": "2026-10-01 22:08:14",
+    "relevance_note": "Manual observation corroborates tracking data."
+  },
+  {
+    "case_id": 8,
+    "event_id": 21,
+    "linked_at": "2026-10-20 12:08:03",
+    "relevance_note": "Manual observation corroborates tracking data."
+  },
+  {
+    "case_id": 8,
+    "event_id": 28,
+    "linked_at": "2026-10-26 18:29:02",
+    "relevance_note": "Manual observation corroborates tracking data."
+  },
+  {
+    "case_id": 8,
+    "event_id": 47,
+    "linked_at": "2026-12-02 13:27:21",
+    "relevance_note": "Reported in the same zone as the target's last location."
+  },
+  {
+    "case_id": 8,
+    "event_id": 51,
+    "linked_at": "2026-12-10 12:00:00",
+    "relevance_note": "Reported in the same zone as the target's last location."
+  },
+  {
+    "case_id": 9,
+    "event_id": 24,
+    "linked_at": "2026-10-21 15:43:24",
+    "relevance_note": "Vehicle seen in the same zone as earlier detections."
+  },
+  {
+    "case_id": 9,
+    "event_id": 28,
+    "linked_at": "2026-10-27 04:51:02",
+    "relevance_note": "Violation recorded for the target vehicle."
+  },
+  {
+    "case_id": 9,
+    "event_id": 31,
+    "linked_at": "2026-11-13 00:00:37",
+    "relevance_note": "Same corridor as the previous checkpoint."
+  },
+  {
+    "case_id": 9,
+    "event_id": 49,
+    "linked_at": "2026-12-05 04:43:59",
+    "relevance_note": "Same corridor as the previous checkpoint."
+  },
+  {
+    "case_id": 10,
+    "event_id": 8,
+    "linked_at": "2026-09-27 16:07:53",
+    "relevance_note": "Citizen report possibly related to the target."
+  },
+  {
+    "case_id": 10,
+    "event_id": 24,
+    "linked_at": "2026-10-23 01:47:24",
+    "relevance_note": "Citizen report possibly related to the target."
+  },
+  {
+    "case_id": 10,
+    "event_id": 35,
+    "linked_at": "2026-11-16 21:52:39",
+    "relevance_note": "Citizen report possibly related to the target."
+  },
+  {
+    "case_id": 10,
+    "event_id": 39,
+    "linked_at": "2026-11-19 04:27:33",
+    "relevance_note": "Activity consistent with the target's known movement."
+  },
+  {
+    "case_id": 10,
+    "event_id": 49,
+    "linked_at": "2026-12-05 09:10:59",
+    "relevance_note": "Citizen report possibly related to the target."
+  }
+]

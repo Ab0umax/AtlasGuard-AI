@@ -1,0 +1,502 @@
+[
+  {
+    "camera_id": 1,
+    "serial_number": "CG-CAM-00001",
+    "model_name": "Dahua IPC-HFW5442",
+    "location_name": "Boulevard Mohammed VI, Tangier",
+    "latitude": 35.762302,
+    "longitude": -5.83157,
+    "operational_status": "Active",
+    "stream_url": "rtsp://stream.cityguard.example/tng/cam001"
+  },
+  {
+    "camera_id": 2,
+    "serial_number": "CG-CAM-00002",
+    "model_name": "Dahua IPC-HFW5442",
+    "location_name": "Grand Socco, Tangier",
+    "latitude": 35.748558,
+    "longitude": -5.828296,
+    "operational_status": "Maintenance",
+    "stream_url": "rtsp://stream.cityguard.example/tng/cam002"
+  },
+  {
+    "camera_id": 3,
+    "serial_number": "CG-CAM-00003",
+    "model_name": "Axis P3245-LVE",
+    "location_name": "Port de Tanger Ville",
+    "latitude": 35.749098,
+    "longitude": -5.838108,
+    "operational_status": "Active",
+    "stream_url": "rtsp://stream.cityguard.example/tng/cam003"
+  },
+  {
+    "camera_id": 4,
+    "serial_number": "CG-CAM-00004",
+    "model_name": "Dahua IPC-HFW5442",
+    "location_name": "Gare de Tanger Ville",
+    "latitude": 35.751238,
+    "longitude": -5.842879,
+    "operational_status": "Maintenance",
+    "stream_url": "rtsp://stream.cityguard.example/tng/cam004"
+  },
+  {
+    "camera_id": 5,
+    "serial_number": "CG-CAM-00005",
+    "model_name": "Dahua IPC-HFW5442",
+    "location_name": "Corniche de Tanger",
+    "latitude": 35.762556,
+    "longitude": -5.837776,
+    "operational_status": "Active",
+    "stream_url": "rtsp://stream.cityguard.example/tng/cam005"
+  },
+  {
+    "camera_id": 6,
+    "serial_number": "CG-CAM-00006",
+    "model_name": "Hikvision DS-2CD2143G2",
+    "location_name": "Route de Malabata",
+    "latitude": 35.767685,
+    "longitude": -5.825028,
+    "operational_status": "Active",
+    "stream_url": "rtsp://stream.cityguard.example/tng/cam006"
+  },
+  {
+    "camera_id": 7,
+    "serial_number": "CG-CAM-00007",
+    "model_name": "Hikvision DS-2CD2143G2",
+    "location_name": "Avenue des FAR, Tangier",
+    "latitude": 35.76818,
+    "longitude": -5.831742,
+    "operational_status": "Active",
+    "stream_url": "rtsp://stream.cityguard.example/tng/cam007"
+  },
+  {
+    "camera_id": 8,
+    "serial_number": "CG-CAM-00008",
+    "model_name": "Uniview IPC2324",
+    "location_name": "Souani, Tangier",
+    "latitude": 35.760955,
+    "longitude": -5.828498,
+    "operational_status": "Active",
+    "stream_url": "rtsp://stream.cityguard.example/tng/cam008"
+  },
+  {
+    "camera_id": 9,
+    "serial_number": "CG-CAM-00009",
+    "model_name": "Uniview IPC2324",
+    "location_name": "Boukhalef, Tangier",
+    "latitude": 35.753987,
+    "longitude": -5.83245,
+    "operational_status": "Active",
+    "stream_url": "rtsp://stream.cityguard.example/tng/cam009"
+  },
+  {
+    "camera_id": 10,
+    "serial_number": "CG-CAM-00010",
+    "model_name": "Dahua IPC-HFW5442",
+    "location_name": "Place de France, Tangier",
+    "latitude": 35.764221,
+    "longitude": -5.82637,
+    "operational_status": "Maintenance",
+    "stream_url": "rtsp://stream.cityguard.example/tng/cam010"
+  },
+  {
+    "camera_id": 11,
+    "serial_number": "CG-CAM-00011",
+    "model_name": "Axis P3245-LVE",
+    "location_name": "Mesnana, Tangier",
+    "latitude": 35.752463,
+    "longitude": -5.836789,
+    "operational_status": "Active",
+    "stream_url": "rtsp://stream.cityguard.example/tng/cam011"
+  },
+  {
+    "camera_id": 12,
+    "serial_number": "CG-CAM-00012",
+    "model_name": "Dahua IPC-HFW5442",
+    "location_name": "Rue de la Liberte, Tangier",
+    "latitude": 35.771219,
+    "longitude": -5.832231,
+    "operational_status": "Active",
+    "stream_url": "rtsp://stream.cityguard.example/tng/cam012"
+  },
+  {
+    "camera_id": 13,
+    "serial_number": "CG-CAM-00013",
+    "model_name": "Uniview IPC2324",
+    "location_name": "Boulevard Mohammed VI, Tangier - Point 2",
+    "latitude": 35.768654,
+    "longitude": -5.835573,
+    "operational_status": "Active",
+    "stream_url": "rtsp://stream.cityguard.example/tng/cam013"
+  },
+  {
+    "camera_id": 14,
+    "serial_number": "CG-CAM-00014",
+    "model_name": "Hanwha XNV-8080R",
+    "location_name": "Grand Socco, Tangier - Point 2",
+    "latitude": 35.760125,
+    "longitude": -5.838186,
+    "operational_status": "Offline",
+    "stream_url": "rtsp://stream.cityguard.example/tng/cam014"
+  },
+  {
+    "camera_id": 15,
+    "serial_number": "CG-CAM-00015",
+    "model_name": "Bosch DINION IP 5000i",
+    "location_name": "Port de Tanger Ville - Point 2",
+    "latitude": 35.750076,
+    "longitude": -5.842131,
+    "operational_status": "Active",
+    "stream_url": "rtsp://stream.cityguard.example/tng/cam015"
+  },
+  {
+    "camera_id": 16,
+    "serial_number": "CG-CAM-00016",
+    "model_name": "Bosch DINION IP 5000i",
+    "location_name": "Gare de Tanger Ville - Point 2",
+    "latitude": 35.762233,
+    "longitude": -5.840064,
+    "operational_status": "Active",
+    "stream_url": "rtsp://stream.cityguard.example/tng/cam016"
+  },
+  {
+    "camera_id": 17,
+    "serial_number": "CG-CAM-00017",
+    "model_name": "Hanwha XNV-8080R",
+    "location_name": "Corniche de Tanger - Point 2",
+    "latitude": 35.749044,
+    "longitude": -5.829697,
+    "operational_status": "Offline",
+    "stream_url": "rtsp://stream.cityguard.example/tng/cam017"
+  },
+  {
+    "camera_id": 18,
+    "serial_number": "CG-CAM-00018",
+    "model_name": "Hikvision DS-2CD2143G2",
+    "location_name": "Route de Malabata - Point 2",
+    "latitude": 35.749512,
+    "longitude": -5.843187,
+    "operational_status": "Maintenance",
+    "stream_url": "rtsp://stream.cityguard.example/tng/cam018"
+  },
+  {
+    "camera_id": 19,
+    "serial_number": "CG-CAM-00019",
+    "model_name": "Hikvision DS-2CD2143G2",
+    "location_name": "Avenue des FAR, Tangier - Point 2",
+    "latitude": 35.759844,
+    "longitude": -5.82848,
+    "operational_status": "Active",
+    "stream_url": "rtsp://stream.cityguard.example/tng/cam019"
+  },
+  {
+    "camera_id": 20,
+    "serial_number": "CG-CAM-00020",
+    "model_name": "Axis P3245-LVE",
+    "location_name": "Souani, Tangier - Point 2",
+    "latitude": 35.758656,
+    "longitude": -5.840753,
+    "operational_status": "Maintenance",
+    "stream_url": "rtsp://stream.cityguard.example/tng/cam020"
+  },
+  {
+    "camera_id": 21,
+    "serial_number": "CG-CAM-00021",
+    "model_name": "Axis P3245-LVE",
+    "location_name": "Avenue Moulay Rachid, Bni Makada",
+    "latitude": 35.756388,
+    "longitude": -5.800012,
+    "operational_status": "Active",
+    "stream_url": "rtsp://stream.cityguard.example/bmk/cam021"
+  },
+  {
+    "camera_id": 22,
+    "serial_number": "CG-CAM-00022",
+    "model_name": "Axis P3245-LVE",
+    "location_name": "Marche Bni Makada",
+    "latitude": 35.776356,
+    "longitude": -5.789495,
+    "operational_status": "Offline",
+    "stream_url": "rtsp://stream.cityguard.example/bmk/cam022"
+  },
+  {
+    "camera_id": 23,
+    "serial_number": "CG-CAM-00023",
+    "model_name": "Hikvision DS-2CD2143G2",
+    "location_name": "Route de Rabat, Bni Makada",
+    "latitude": 35.762693,
+    "longitude": -5.798481,
+    "operational_status": "Active",
+    "stream_url": "rtsp://stream.cityguard.example/bmk/cam023"
+  },
+  {
+    "camera_id": 24,
+    "serial_number": "CG-CAM-00024",
+    "model_name": "Axis P3245-LVE",
+    "location_name": "Hay Al Qods, Bni Makada",
+    "latitude": 35.774108,
+    "longitude": -5.800242,
+    "operational_status": "Active",
+    "stream_url": "rtsp://stream.cityguard.example/bmk/cam024"
+  },
+  {
+    "camera_id": 25,
+    "serial_number": "CG-CAM-00025",
+    "model_name": "Hikvision DS-2CD2143G2",
+    "location_name": "Rue Allal Ben Abdellah, Bni Makada",
+    "latitude": 35.769055,
+    "longitude": -5.796741,
+    "operational_status": "Maintenance",
+    "stream_url": "rtsp://stream.cityguard.example/bmk/cam025"
+  },
+  {
+    "camera_id": 26,
+    "serial_number": "CG-CAM-00026",
+    "model_name": "Hikvision DS-2CD2143G2",
+    "location_name": "Avenue Moulay Rachid, Bni Makada - Point 2",
+    "latitude": 35.766058,
+    "longitude": -5.778377,
+    "operational_status": "Active",
+    "stream_url": "rtsp://stream.cityguard.example/bmk/cam026"
+  },
+  {
+    "camera_id": 27,
+    "serial_number": "CG-CAM-00027",
+    "model_name": "Hikvision DS-2CD2143G2",
+    "location_name": "Boulevard Zerktouni, Casablanca",
+    "latitude": 33.583781,
+    "longitude": -7.595888,
+    "operational_status": "Active",
+    "stream_url": "rtsp://stream.cityguard.example/cas/cam027"
+  },
+  {
+    "camera_id": 28,
+    "serial_number": "CG-CAM-00028",
+    "model_name": "Axis P3245-LVE",
+    "location_name": "Casa Voyageurs Station",
+    "latitude": 33.583304,
+    "longitude": -7.581658,
+    "operational_status": "Active",
+    "stream_url": "rtsp://stream.cityguard.example/cas/cam028"
+  },
+  {
+    "camera_id": 29,
+    "serial_number": "CG-CAM-00029",
+    "model_name": "Dahua IPC-HFW5442",
+    "location_name": "Corniche Ain Diab",
+    "latitude": 33.563706,
+    "longitude": -7.584613,
+    "operational_status": "Active",
+    "stream_url": "rtsp://stream.cityguard.example/cas/cam029"
+  },
+  {
+    "camera_id": 30,
+    "serial_number": "CG-CAM-00030",
+    "model_name": "Axis P3245-LVE",
+    "location_name": "Boulevard Hassan II, Casablanca",
+    "latitude": 33.561324,
+    "longitude": -7.598964,
+    "operational_status": "Active",
+    "stream_url": "rtsp://stream.cityguard.example/cas/cam030"
+  },
+  {
+    "camera_id": 31,
+    "serial_number": "CG-CAM-00031",
+    "model_name": "Hanwha XNV-8080R",
+    "location_name": "Derb Sultan, Casablanca",
+    "latitude": 33.580053,
+    "longitude": -7.588539,
+    "operational_status": "Active",
+    "stream_url": "rtsp://stream.cityguard.example/cas/cam031"
+  },
+  {
+    "camera_id": 32,
+    "serial_number": "CG-CAM-00032",
+    "model_name": "Hanwha XNV-8080R",
+    "location_name": "Sidi Maarouf, Casablanca",
+    "latitude": 33.583888,
+    "longitude": -7.595607,
+    "operational_status": "Active",
+    "stream_url": "rtsp://stream.cityguard.example/cas/cam032"
+  },
+  {
+    "camera_id": 33,
+    "serial_number": "CG-CAM-00033",
+    "model_name": "Hikvision DS-2CD2143G2",
+    "location_name": "Ain Sebaa Industrial Zone",
+    "latitude": 33.562655,
+    "longitude": -7.578338,
+    "operational_status": "Offline",
+    "stream_url": "rtsp://stream.cityguard.example/cas/cam033"
+  },
+  {
+    "camera_id": 34,
+    "serial_number": "CG-CAM-00034",
+    "model_name": "Bosch DINION IP 5000i",
+    "location_name": "Boulevard Zerktouni, Casablanca - Point 2",
+    "latitude": 33.570147,
+    "longitude": -7.593553,
+    "operational_status": "Offline",
+    "stream_url": "rtsp://stream.cityguard.example/cas/cam034"
+  },
+  {
+    "camera_id": 35,
+    "serial_number": "CG-CAM-00035",
+    "model_name": "Uniview IPC2324",
+    "location_name": "Avenue Mohammed V, Rabat",
+    "latitude": 34.020872,
+    "longitude": -6.849662,
+    "operational_status": "Active",
+    "stream_url": "rtsp://stream.cityguard.example/rbt/cam035"
+  },
+  {
+    "camera_id": 36,
+    "serial_number": "CG-CAM-00036",
+    "model_name": "Hikvision DS-2CD2143G2",
+    "location_name": "Gare Rabat Ville",
+    "latitude": 34.026217,
+    "longitude": -6.846333,
+    "operational_status": "Active",
+    "stream_url": "rtsp://stream.cityguard.example/rbt/cam036"
+  },
+  {
+    "camera_id": 37,
+    "serial_number": "CG-CAM-00037",
+    "model_name": "Hanwha XNV-8080R",
+    "location_name": "Hay Riad, Rabat",
+    "latitude": 34.020333,
+    "longitude": -6.841982,
+    "operational_status": "Active",
+    "stream_url": "rtsp://stream.cityguard.example/rbt/cam037"
+  },
+  {
+    "camera_id": 38,
+    "serial_number": "CG-CAM-00038",
+    "model_name": "Bosch DINION IP 5000i",
+    "location_name": "Avenue Hassan II, Rabat",
+    "latitude": 34.018033,
+    "longitude": -6.848286,
+    "operational_status": "Active",
+    "stream_url": "rtsp://stream.cityguard.example/rbt/cam038"
+  },
+  {
+    "camera_id": 39,
+    "serial_number": "CG-CAM-00039",
+    "model_name": "Hikvision DS-2CD2143G2",
+    "location_name": "Bd Al Amir Fal Ould Oumeir, Rabat",
+    "latitude": 34.030921,
+    "longitude": -6.845338,
+    "operational_status": "Maintenance",
+    "stream_url": "rtsp://stream.cityguard.example/rbt/cam039"
+  },
+  {
+    "camera_id": 40,
+    "serial_number": "CG-CAM-00040",
+    "model_name": "Dahua IPC-HFW5442",
+    "location_name": "Bouregreg Corniche, Rabat",
+    "latitude": 34.027467,
+    "longitude": -6.838965,
+    "operational_status": "Active",
+    "stream_url": "rtsp://stream.cityguard.example/rbt/cam040"
+  },
+  {
+    "camera_id": 41,
+    "serial_number": "CG-CAM-00041",
+    "model_name": "Hikvision DS-2CD2143G2",
+    "location_name": "Place Jemaa el-Fna",
+    "latitude": 31.61772,
+    "longitude": -7.972469,
+    "operational_status": "Active",
+    "stream_url": "rtsp://stream.cityguard.example/rak/cam041"
+  },
+  {
+    "camera_id": 42,
+    "serial_number": "CG-CAM-00042",
+    "model_name": "Uniview IPC2324",
+    "location_name": "Avenue Mohammed VI, Marrakesh",
+    "latitude": 31.625919,
+    "longitude": -7.987226,
+    "operational_status": "Active",
+    "stream_url": "rtsp://stream.cityguard.example/rak/cam042"
+  },
+  {
+    "camera_id": 43,
+    "serial_number": "CG-CAM-00043",
+    "model_name": "Uniview IPC2324",
+    "location_name": "Gueliz Boulevard Mohammed V",
+    "latitude": 31.619729,
+    "longitude": -7.985502,
+    "operational_status": "Active",
+    "stream_url": "rtsp://stream.cityguard.example/rak/cam043"
+  },
+  {
+    "camera_id": 44,
+    "serial_number": "CG-CAM-00044",
+    "model_name": "Axis P3245-LVE",
+    "location_name": "Gare de Marrakech",
+    "latitude": 31.61924,
+    "longitude": -7.969573,
+    "operational_status": "Active",
+    "stream_url": "rtsp://stream.cityguard.example/rak/cam044"
+  },
+  {
+    "camera_id": 45,
+    "serial_number": "CG-CAM-00045",
+    "model_name": "Dahua IPC-HFW5442",
+    "location_name": "Route de Casablanca, Marrakesh",
+    "latitude": 31.635476,
+    "longitude": -7.97008,
+    "operational_status": "Active",
+    "stream_url": "rtsp://stream.cityguard.example/rak/cam045"
+  },
+  {
+    "camera_id": 46,
+    "serial_number": "CG-CAM-00046",
+    "model_name": "Hanwha XNV-8080R",
+    "location_name": "Bab Boujloud, Fes",
+    "latitude": 34.034527,
+    "longitude": -4.990874,
+    "operational_status": "Active",
+    "stream_url": "rtsp://stream.cityguard.example/fes/cam046"
+  },
+  {
+    "camera_id": 47,
+    "serial_number": "CG-CAM-00047",
+    "model_name": "Dahua IPC-HFW5442",
+    "location_name": "Avenue Hassan II, Fes",
+    "latitude": 34.038089,
+    "longitude": -5.003191,
+    "operational_status": "Active",
+    "stream_url": "rtsp://stream.cityguard.example/fes/cam047"
+  },
+  {
+    "camera_id": 48,
+    "serial_number": "CG-CAM-00048",
+    "model_name": "Hikvision DS-2CD2143G2",
+    "location_name": "Gare de Fes",
+    "latitude": 34.038284,
+    "longitude": -4.991888,
+    "operational_status": "Active",
+    "stream_url": "rtsp://stream.cityguard.example/fes/cam048"
+  },
+  {
+    "camera_id": 49,
+    "serial_number": "CG-CAM-00049",
+    "model_name": "Uniview IPC2324",
+    "location_name": "Route d'Immouzer, Fes",
+    "latitude": 34.043383,
+    "longitude": -5.006808,
+    "operational_status": "Active",
+    "stream_url": "rtsp://stream.cityguard.example/fes/cam049"
+  },
+  {
+    "camera_id": 50,
+    "serial_number": "CG-CAM-00050",
+    "model_name": "Hikvision DS-2CD2143G2",
+    "location_name": "Narjiss, Fes",
+    "latitude": 34.023977,
+    "longitude": -4.989567,
+    "operational_status": "Active",
+    "stream_url": "rtsp://stream.cityguard.example/fes/cam050"
+  }
+]

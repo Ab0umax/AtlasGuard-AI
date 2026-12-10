@@ -1,0 +1,112 @@
+[
+  {
+    "case_id": 1,
+    "target_type": "vehicle",
+    "citizen_id": null,
+    "vehicle_id": 33,
+    "target_name": "Volkswagen Golf Silver 98056-E-40",
+    "case_description": "Vehicle linked to an illegal-parking pattern near a busy commercial street.",
+    "last_know_location": "Port de Tanger Ville",
+    "predicted_zone": "Zone Portuaire",
+    "case_status": "Open"
+  },
+  {
+    "case_id": 2,
+    "target_type": "citizen",
+    "citizen_id": 77,
+    "vehicle_id": null,
+    "target_name": "Mohamed Karimi",
+    "case_description": "Person of interest after repeated unusual-activity alerts near transport hubs; movements monitored across the city. Case resolved and archived.",
+    "last_know_location": "Ain Sebaa Industrial Zone",
+    "predicted_zone": "Ain Sebaa",
+    "case_status": "Closed"
+  },
+  {
+    "case_id": 3,
+    "target_type": "vehicle",
+    "citizen_id": null,
+    "vehicle_id": 10,
+    "target_name": "Honda PCX Silver 48207-A-54",
+    "case_description": "Vehicle repeatedly detected at night near restricted logistics areas; behaviour under review. Case resolved and archived.",
+    "last_know_location": "Souani, Tangier",
+    "predicted_zone": "Souani",
+    "case_status": "Closed"
+  },
+  {
+    "case_id": 4,
+    "target_type": "citizen",
+    "citizen_id": 21,
+    "vehicle_id": null,
+    "target_name": "Rachid Benkirane",
+    "case_description": "Missing person report filed by family; last confirmed sighting reviewed and routes being tracked.",
+    "last_know_location": "Corniche de Tanger",
+    "predicted_zone": "Corniche / Marshan",
+    "case_status": "Tracking"
+  },
+  {
+    "case_id": 5,
+    "target_type": "vehicle",
+    "citizen_id": null,
+    "vehicle_id": 27,
+    "target_name": "Toyota Yaris Green 64347-A-57",
+    "case_description": "Vehicle reported stolen; tracking through the camera network.",
+    "last_know_location": "Gare Rabat Ville",
+    "predicted_zone": "Quartier de la Gare",
+    "case_status": "Tracking"
+  },
+  {
+    "case_id": 6,
+    "target_type": "vehicle",
+    "citizen_id": null,
+    "vehicle_id": 38,
+    "target_name": "Hyundai Accent Beige 32822-J-89",
+    "case_description": "Vehicle linked to an illegal-parking pattern near a busy commercial street.",
+    "last_know_location": "Avenue des FAR, Tangier",
+    "predicted_zone": "Tanger Centre-Ville",
+    "case_status": "Open"
+  },
+  {
+    "case_id": 7,
+    "target_type": "citizen",
+    "citizen_id": 31,
+    "vehicle_id": null,
+    "target_name": "Imad Karimi",
+    "case_description": "Subject linked to several illegal-parking and obstruction complaints; pattern of movement under review.",
+    "last_know_location": "Avenue des FAR, Tangier",
+    "predicted_zone": "Tanger Centre-Ville",
+    "case_status": "Open"
+  },
+  {
+    "case_id": 8,
+    "target_type": "citizen",
+    "citizen_id": 16,
+    "vehicle_id": null,
+    "target_name": "Abdelilah Karimi",
+    "case_description": "Individual flagged by a citizen portal report for suspicious behaviour near a commercial zone.",
+    "last_know_location": "Place Jemaa el-Fna",
+    "predicted_zone": "Medina",
+    "case_status": "Tracking"
+  },
+  {
+    "case_id": 9,
+    "target_type": "vehicle",
+    "citizen_id": null,
+    "vehicle_id": 32,
+    "target_name": "Sym Symphony Grey 67121-W-52",
+    "case_description": "Vehicle flagged for repeated red-light violations across several junctions. Case resolved and archived.",
+    "last_know_location": "Avenue Hassan II, Fes",
+    "predicted_zone": "Ville Nouvelle",
+    "case_status": "Closed"
+  },
+  {
+    "case_id": 10,
+    "target_type": "citizen",
+    "citizen_id": 39,
+    "vehicle_id": null,
+    "target_name": "Said Bennani",
+    "case_description": "Witness in a traffic incident investigation; location tracking requested by the case supervisor.",
+    "last_know_location": "Gare de Tanger Ville",
+    "predicted_zone": "Quartier de la Gare",
+    "case_status": "Tracking"
+  }
+]
