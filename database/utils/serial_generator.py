@@ -10,3 +10,5 @@ def u_serial_number(u_access_name,u_access_id):
     return u_serial_number
 def c_serial_number(c_model_name,c_latitude,c_longitude):
     pass
+def v_serial_number():
+    pass
