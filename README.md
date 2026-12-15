@@ -6,7 +6,7 @@ Smart City Intelligence Command Center.
 - Python
 - FastAPI
 - SQLite (planned integration)
-- Vanilla HTML, CSS, JavaScript
+- NiceGUI
 - Chart.js
 - Leaflet
 
