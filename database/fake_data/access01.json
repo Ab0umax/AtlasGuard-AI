@@ -1,38 +1,29 @@
 [
   {
-    "access_id": 1,
     "access_name": "Regular User"
   },
   {
-    "access_id": 2,
     "access_name": "Field Agent"
   },
   {
-    "access_id": 3,
     "access_name": "Police Officer"
   },
   {
-    "access_id": 4,
     "access_name": "Traffic Officer"
   },
   {
-    "access_id": 5,
     "access_name": "Senior Police Officer"
   },
   {
-    "access_id": 6,
     "access_name": "Police Supervisor"
   },
   {
-    "access_id": 7,
     "access_name": "Intelligence Officer"
   },
   {
-    "access_id": 8,
     "access_name": "Admin"
   },
   {
-    "access_id": 9,
     "access_name": "Administrator"
   }
 ]
