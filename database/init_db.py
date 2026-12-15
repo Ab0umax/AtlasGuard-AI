@@ -12,7 +12,7 @@ def connect_db():
     conn.execute("PRAGMA foreign_keys = ON;")
     return conn.cursor(), conn
 
-
+connect_db()
 # CREATE DATABASE TABLES
 def create_table():
     c, conn = connect_db()
@@ -917,11 +917,6 @@ def insert_file(c,conn):
                 break
         except Exception:
             print("Something went wrong.")
-
-(c,conn)= connect_db()
-create_table()
-insert_file(c,conn)
-
 
 
 
