@@ -1,0 +1,16 @@
+ [
+  {
+    "access_id": "2",
+    "role_id": "1",
+    "first_name": "FIRST NAME",
+    "last_name": "LAST NAME",
+    "sex": "(F/M)",
+    "CIN": "AB123456",
+    "email": "example@example.com",
+    "phone_number": "06********",
+    "birth_date": "YYYY-MM-DD",
+    "photo_url": "eg:http://127.0.0.1:8000/media/9bc854f02e2a48b5b79b0b061f5a4ca6.jpg",
+    "assigned_at": "YYYY-MM-DD",
+    "role_assigned_at": "YYYY-MM-DD"
+  }
+]

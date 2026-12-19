@@ -2,12 +2,15 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from backend.init_db import init_db
+
 from backend.routers.cameras import router as cameras_router
 from backend.routers.vehicles import router as vehicles_router
 from backend.routers.events import router as events_router
 from backend.routers.reports import router as reports_router
 from backend.routers.notifications import router as notifications_router
 from backend.routers.watchlist import router as watchlist_router
+from backend.routers.camera_stream import router as camera_stream_router
 
 
 app = FastAPI(
@@ -26,6 +29,11 @@ app.add_middleware(
 )
 
 
+@app.on_event("startup")
+def startup_database():
+    init_db()
+
+
 # Register Routers
 app.include_router(cameras_router)
 app.include_router(vehicles_router)
@@ -33,6 +41,7 @@ app.include_router(events_router)
 app.include_router(reports_router)
 app.include_router(notifications_router)
 app.include_router(watchlist_router)
+app.include_router(camera_stream_router)
 
 
 @app.get("/")

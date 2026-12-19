@@ -1,0 +1,12 @@
+[
+  {
+    "source_type": "USER/AI",
+    "event_name": "EVENT_NAME",
+    "event_timestamp": "YYYY-MM-DDTHH:MM:SS",
+    "confidence_score": 0.91,
+    "review_status": "(pending/under_review/confirmed/rejected/dismissed)",
+    "camera_id": "1",
+    "recorder_by_user_id": "1",
+    "recorded_at": "YYYY-MM-DDTHH:MM:SS"
+  }
+]

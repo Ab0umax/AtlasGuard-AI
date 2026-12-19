@@ -1,0 +1,12 @@
+[
+  {
+    "target_type": "citizen/vehicle",
+    "citizen-id": "1",
+    "vehicle_id": null,
+    "target_name": "TARGET NAME",
+    "case_description": "eg:Simulated missing/tracking scenario for prototype testing",
+    "last_know_location": "LAST KNOW LOCATION",
+    "predicted_zone": "PREDICTED SONE",
+    "case_status": "(active/open/tracking/resolved/closed/archived)"
+  }
+]

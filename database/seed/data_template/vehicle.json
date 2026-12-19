@@ -1,0 +1,14 @@
+[
+  {
+    "plate_number": "eg:12345-A-6",
+    "citizen_id": "1",
+    "vehicle_type": "VEHICLE TYPE",
+    "brand": "VEHICLE BRAND",
+    "model": "VEHICLE MODEL",
+    "color": "VEHICLE COLOR",
+    "manufacture_year": 2021,
+    "ownership_start_date": "YYYY-MM-DD",
+    "ownership_end_date": null,
+    "decommission_date": null
+  }
+]

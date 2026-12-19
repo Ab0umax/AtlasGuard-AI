@@ -1,0 +1,8 @@
+[
+  {
+    "linked_at": "YYYY-MM-DDTHH:MM:SS",
+    "relevance_note": "eg :Simulated event linked to active case for prototype testing",
+    "case_id": 1,
+    "event_id": 1
+  }
+]

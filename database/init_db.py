@@ -1,7 +1,6 @@
 import sqlite3
 from datetime import date
 import json
-
 import log_in
 from utils import qr_generator
 from utils import serial_generator
@@ -12,7 +11,6 @@ def connect_db():
     conn.execute("PRAGMA foreign_keys = ON;")
     return conn.cursor(), conn
 
-connect_db()
 # CREATE DATABASE TABLES
 def create_table():
     c, conn = connect_db()
@@ -91,7 +89,7 @@ def create_table():
                 sex VARCHAR(1) NOT NULL CHECK (sex IN ('M', 'F')),
                 address VARCHAR(50) NOT NULL DEFAULT 'unknown',
                 cin VARCHAR(8) NOT NULL UNIQUE,
-                is_alive VARCHAR(1) CHECK (is_alive IN ('Y', 'N')),
+                is_alive VARCHAR(1) CHECK (is_alive IN ('Y', 'N','U')),
                 qr_code TEXT NOT NULL,
                 administration_status VARCHAR(50) NOT NULL
                     DEFAULT 'regular',
@@ -610,11 +608,11 @@ def insert_citizen(c):
         else:
             print("Please enter Y, N or U.")
 
-        administration_status = ("active", "inactive", "under review", "flagged", "suspended", "archived")
+        administration_status = ("active", "inactive", "under_review", "flagged", "suspended", "archived")
     while True:
         ct_administration_status = input(
             "Citizen administration status:\n"
-            "active, inactive, under review, flagged, suspended, archived\n\t"
+            "active, inactive, under_review, flagged, suspended, archived\n\t"
         ).strip().lower()
         if ct_administration_status in administration_status:
             break
@@ -789,10 +787,10 @@ def insert_vehicle(c):
 
 # RECORD TYPE DISPATCHER
 RECORD_TYPES = {
-    1: ("system user", insert_user),
-    2: ("surveillance camera", insert_camera),
-    3: ("citizen", insert_citizen),
-    4: ("vehicle", insert_vehicle)
+    1: ("system user", insert_user,"users"),
+    2: ("surveillance camera", insert_camera,"camera"),
+    3: ("citizen", insert_citizen,"citizen"),
+    4: ("vehicle", insert_vehicle,"vehicle")
 }
 
 
@@ -887,38 +885,105 @@ def insert_multiple_records(c, conn, record_type):
 
 
 #FILE RECORDS INSERTION
-def insert_file(c,conn):
+def insert_file(c,conn, record_type):
+
+    record_name, insert_function , table_name= RECORD_TYPES[record_type]
+
     while True:
         try:
-            with open("fake_data/access01.json", "r") as file:
-                data = json.load(file)
-                not_allowed_columns = {
-                    "access_id",
-                    "role_id",
-                    "serial_number"
-                }
-                for line in data:
-                    for key in line:
-                        q=0
-                        if key in not_allowed_columns:
-                            print(f"Unsupported column: {key}")
-                            q=1
+            file_path = input(f"Enter the file path for {record_name}:  \n\t").strip()
+            access_columns = {
+                "vehicle": (
+                    ("serial_number","vehicle_id"),
+                    ("plate_number",)
+                ),
+                "citizen": (
+                    ("citizen_id","serial_number", "qr_code"),
+                    ("cin",)
+                ),
+                "users": (
+                    ("user_id","serial_number", "qr_code"),
+                    ("CIN",)
+                ),
+                "camera": (
+                    ("camera_id","serial_number", "qr_code"),
+                           ("latitude", "longitude","stream_url")
+                )
+            }
+            not_allowed_columns, should_columns = access_columns[table_name]
+            if not file_path:
+                print("Please enter a valid file path.")
+            else:
+                with open(file_path, "r") as file:
+                    for line in json.load(file):
+                        for key in line:
+                            q=0
+                            if key in not_allowed_columns:
+                                print(f"Unsupported column: {key}")
+                                q=1
+                                break
+                            elif key not in should_columns:
+                                print(f"forgotten column: {key}")
+                        if q == 1:
                             break
-                    if q == 1:
-                        break
-                    else:
-                        cols = ", ".join(line.keys())
-                        placeholders = ", ".join("?" for _ in line)
-                        values = tuple(line.values())
+                        else:
+                            cols = ", ".join(line.keys())
+                            placeholder = ", ".join("?" for _ in line)
+                            x = list(line.values())
+                        u_access_name = "ad"
+                        u_access_id = 1
+                        u_role_name = "admin"
 
-                    c.execute(f"INSERT INTO access ({cols}) VALUES ({placeholders})", values)
-                    conn.commit()
+                        while True:
+                            u_serial_number = serial_generator.u_serial_number(
+                                u_access_name,
+                                u_access_id
+                            )
+
+                            c.execute(
+                                f"SELECT 1 FROM {table_name} WHERE serial_number = ?",
+                                (u_serial_number,)
+                            )
+
+                            if c.fetchone() is None:
+                                break
+
+                        print("Creating user's QR code...")
+                        u_first_name,u_last_name,u_sex,u_cin,u_email,u_phone_number,u_birth_date,u_photo_url,u_assigned_at,u_role_assigned_at = value
+                        u_qr_code = qr_generator.u_qr_generator(
+                            u_serial_number,
+                            u_access_name,
+                            u_role_name,
+                            u_first_name,
+                            u_last_name,
+                            u_sex,
+                            u_cin,
+                            u_email,
+                            u_phone_number,
+                            u_birth_date,
+                            u_photo_url,
+                            u_assigned_at,
+                            u_role_assigned_at
+                        )
+                        x.append(u_serial_number)
+                        x.append(u_qr_code)
+                        placeholders = placeholder + ", ?, ?"
+                        print(x)
+                        value = tuple(x)
+                        print(value)
+                        cols =cols + ", serial_number , qr_code"
+                        c.execute(f"INSERT INTO users ({cols}) VALUES ({placeholders})", value)
+                        conn.commit()
 
                 break
-        except Exception:
-            print("Something went wrong.")
-
-
+        except FileNotFoundError:
+            print("The file path does not exist.")
+        except ValueError:
+            print("Please enter a valid input.")
+        # except Exception as e:
+        #     print(e)
+c , conn = connect_db()
+insert_file(c,conn,record_type=select_record_type())
 
 # MAIN INSERTION MENU
 def insert_data_DBC(c, conn):
@@ -982,7 +1047,7 @@ def insert_data_DBC(c, conn):
                     if record_type is None:
                         break
                     else:
-                        insert_file(c,conn)
+                        insert_file(c,conn,record_type)
             else:
                 print("Invalid insertion type.")
 

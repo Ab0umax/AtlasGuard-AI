@@ -1,0 +1,10 @@
+[
+  {
+    "model_name": "THE MODEL NAME",
+    "location_name": "LOCATION NAME",
+    "latitude": 35.7595,
+    "longitude": -5.834,
+    "operational_status": "(active/inactive/maintenance/offline/retired)",
+    "stream_url": "sim://streams/cam_01.mp4"
+  }
+]

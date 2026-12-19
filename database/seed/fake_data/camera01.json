@@ -1,6 +1,5 @@
 [
   {
-    "camera_id": 1,
     "serial_number": "CG-CAM-00001",
     "model_name": "Dahua IPC-HFW5442",
     "location_name": "Boulevard Mohammed VI, Tangier",
@@ -17,7 +16,7 @@
     "latitude": 35.748558,
     "longitude": -5.828296,
     "operational_status": "Maintenance",
-    "stream_url": "rtsp://stream.cityguard.example/tng/cam002"
+    "": "rtsp://stream.cityguard.example/tng/cam002"
   },
   {
     "camera_id": 3,

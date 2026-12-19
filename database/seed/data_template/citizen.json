@@ -1,0 +1,15 @@
+[
+  {
+    "first_name": "FIRST NAME",
+    "last_name": "LAST NAME",
+    "birth_date": "YYYY-MM-DD",
+    "sex": "(F/M)",
+    "address": "ADDRESS",
+    "cin": "K987654",
+    "is_alive": "(Y/N/U)",
+    "administration_status": "(active/inactive/under_review/flagged/suspended/archived)",
+    "phone_number": "06********",
+    "email": "example@example.com",
+    "photo_url": "http://127.0.0.1:8000/media/9bc854f02e2a48b5b79b0b061f5a4ca6.jpg"
+  }
+]

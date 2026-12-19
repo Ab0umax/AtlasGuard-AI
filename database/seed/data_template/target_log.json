@@ -1,0 +1,9 @@
+[
+  {
+    "logged_at": "YYYY-MM-DDTHH:MM:SS",
+    "location": "LOCATION",
+    "predicted_zone": "PREDICTED ZONE",
+    "observation_note": "eg:Simulated movement checkpoint entry",
+    "case_id": 1
+  }
+]
