@@ -895,19 +895,19 @@ def insert_file(c,conn, record_type):
             access_columns = {
                 "vehicle": (
                     ("serial_number","vehicle_id"),
-                    ("plate_number",)
+                    "plate_number"
                 ),
                 "citizen": (
                     ("citizen_id","serial_number", "qr_code"),
-                    ("cin",)
+                    "cin"
                 ),
                 "users": (
                     ("user_id","serial_number", "qr_code"),
-                    ("CIN",)
+                    "CIN"
                 ),
                 "camera": (
                     ("camera_id","serial_number", "qr_code"),
-                           ("latitude", "longitude","stream_url")
+                    ("latitude", "longitude","stream_url")
                 )
             }
             not_allowed_columns, should_columns = access_columns[table_name]
@@ -915,21 +915,25 @@ def insert_file(c,conn, record_type):
                 print("Please enter a valid file path.")
             else:
                 with open(file_path, "r") as file:
+                    global  q
+                    q=0
                     for line in json.load(file):
+                        if should_columns not  in line:
+                            q = 1
+                            print(f"forgotten column: {should_columns}")
+                            break
                         for key in line:
-                            q=0
                             if key in not_allowed_columns:
                                 print(f"Unsupported column: {key}")
                                 q=1
                                 break
-                            elif key not in should_columns:
-                                print(f"forgotten column: {key}")
                         if q == 1:
+                            print("Please enter a valid file path.")
                             break
                         else:
                             cols = ", ".join(line.keys())
                             placeholder = ", ".join("?" for _ in line)
-                            x = list(line.values())
+                            value = list(line.values())
                         u_access_name = "ad"
                         u_access_id = 1
                         u_role_name = "admin"
@@ -965,16 +969,15 @@ def insert_file(c,conn, record_type):
                             u_assigned_at,
                             u_role_assigned_at
                         )
-                        x.append(u_serial_number)
-                        x.append(u_qr_code)
+                        value.append(u_serial_number)
+                        value.append(u_qr_code)
                         placeholders = placeholder + ", ?, ?"
-                        print(x)
-                        value = tuple(x)
-                        print(value)
+                        value = tuple(value)
                         cols =cols + ", serial_number , qr_code"
                         c.execute(f"INSERT INTO users ({cols}) VALUES ({placeholders})", value)
                         conn.commit()
-
+                if q ==1:
+                    print("Please enter a file like in the template.")
                 break
         except FileNotFoundError:
             print("The file path does not exist.")
