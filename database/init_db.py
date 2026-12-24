@@ -181,6 +181,8 @@ def is_user_exists():
     )
     if c.fetchone() is None:
         raise ValueError("Logged-in user does not exist in database.")
+    else:
+        return user_id
 
 
 # CREATE TRIGGERS
@@ -915,10 +917,14 @@ def insert_file(c,conn, record_type):
                 print("Please enter a valid file path.")
             else:
                 with open(file_path, "r") as file:
-                    global  q
+                    global  q ,tfu_mbr,placeholders
                     q=0
-                    for line in json.load(file):
-                        if should_columns not  in line:
+                    tfu_mbr = 0
+                    ufile = json.load(file)
+                    for _ in ufile:
+                        tfu_mbr = tfu_mbr + 1
+                    for line in ufile:
+                        if should_columns not in line:
                             q = 1
                             print(f"forgotten column: {should_columns}")
                             break
@@ -928,139 +934,190 @@ def insert_file(c,conn, record_type):
                                 q=1
                                 break
                         if q == 1:
-                            print("Please enter a valid file path.")
                             break
                         else:
                             cols = ", ".join(line.keys())
                             placeholder = ", ".join("?" for _ in line)
                             value = list(line.values())
-                        u_access_name = "ad"
-                        u_access_id = 1
-                        u_role_name = "admin"
-
-                        while True:
-                            u_serial_number = serial_generator.u_serial_number(
+                        if table_name == "users":
+                            user_id = is_user_exists()
+                            c.execute('SELECT access_id,role_id FROM users WHERE user_id = ?',user_id)
+                            u_access_id, u_role_id =c.fetchall()
+                            c.execute('SELECT access_name FROM access WHERE access_id = ?',u_access_id)
+                            u_access_name =c.fetchall()[0]
+                            c.execute('SELECT role_name FROM role WHERE role_id = ?',u_role_id)
+                            u_role_name = c.fetchall()[0]
+                            while True:
+                                u_serial_number = serial_generator.u_serial_number(
+                                    u_access_name,
+                                    u_access_id
+                                )
+                                c.execute(
+                                    f"SELECT 1 FROM {table_name} WHERE serial_number = ?",
+                                    (u_serial_number,)
+                                )
+                                if c.fetchone() is None:
+                                    value.append(u_serial_number)
+                                    placeholders = placeholder + ", ?"
+                                    cols = cols + ",serial_number"
+                                    break
+                            print("Creating user's QR code...")
+                            u_first_name, u_last_name,u_sex,u_cin,u_email,u_phone_number,u_birth_date,u_photo_url,u_assigned_at,u_role_assigned_at = value
+                            u_qr_code = qr_generator.u_qr_generator(
+                                u_serial_number,
                                 u_access_name,
-                                u_access_id
+                                u_role_name,
+                                u_first_name,
+                                u_last_name,
+                                u_sex,
+                                u_cin,
+                                u_email,
+                                u_phone_number,
+                                u_birth_date,
+                                u_photo_url,
+                                u_assigned_at,
+                                u_role_assigned_at
                             )
-
-                            c.execute(
-                                f"SELECT 1 FROM {table_name} WHERE serial_number = ?",
-                                (u_serial_number,)
-                            )
-
-                            if c.fetchone() is None:
+                            value.append(u_qr_code)
+                            cols = cols + ", qr_code"
+                            placeholders = placeholder + ",?"
+                        elif table_name == "citizen":
+                            pass
+                        elif table_name =="vehicle":
+                            pass
+                        elif table_name == "camera":
+                            c_model_name, c_location_name, c_latitude, c_longitude, c_operation_status, c_stream_url = value
+                            while True:
+                                c.execute('SELECT 1 FROM camera WHERE  = ?',c_latitude)
+                                if c.fetchone() is None:
+                                    c_unt = True
+                                else:
+                                    c_unt = False
+                                c.execute('SELECT 1 FROM camera WHERE longitude = ?',c_longitude)
+                                if c.fetchone() is None:
+                                    c_ung = True
+                                else:
+                                    c_ung = False
+                                if c_unt and c_ung :
+                                    break
+                                else:
+                                    q = 2
                                 break
-
-                        print("Creating user's QR code...")
-                        u_first_name,u_last_name,u_sex,u_cin,u_email,u_phone_number,u_birth_date,u_photo_url,u_assigned_at,u_role_assigned_at = value
-                        u_qr_code = qr_generator.u_qr_generator(
-                            u_serial_number,
-                            u_access_name,
-                            u_role_name,
-                            u_first_name,
-                            u_last_name,
-                            u_sex,
-                            u_cin,
-                            u_email,
-                            u_phone_number,
-                            u_birth_date,
-                            u_photo_url,
-                            u_assigned_at,
-                            u_role_assigned_at
-                        )
-                        value.append(u_serial_number)
-                        value.append(u_qr_code)
-                        placeholders = placeholder + ", ?, ?"
+                            while True:
+                                c.execute('SELECT 1 FROM camera WHERE stream_url = ?',c_stream_url)
+                                if c.fetchone() is not None:
+                                    q = 3
+                                break
+                            while True:
+                                c_serial_number = serial_generator.c_serial_number(
+                                    c_model_name,
+                                    c_latitude,
+                                    c_longitude
+                                )
+                                c.execute(
+                                    f"SELECT 1 FROM {table_name} WHERE serial_number = ?",
+                                    (c_serial_number,)
+                                )
+                                if c.fetchone() is None:
+                                    value.append(c_serial_number)
+                                    placeholders = placeholder + ", ?"
+                                    cols = cols + ",serial_number"
+                                    break
+                        if q ==1:
+                            print("Please enter a file like in the template.")
+                            break
+                        elif q ==2:
+                            print("The longitude and latitude camera must be unique.")
+                        elif q == 3:
+                            print("The stream url\'s camera must be unique.")
                         value = tuple(value)
-                        cols =cols + ", serial_number , qr_code"
-                        c.execute(f"INSERT INTO users ({cols}) VALUES ({placeholders})", value)
+                        c.execute(f"INSERT INTO {table_name} ({cols}) VALUES ({placeholders})", value)
                         conn.commit()
-                if q ==1:
-                    print("Please enter a file like in the template.")
-                break
+                        fu_nbr = fu_nbr + 1
+                        print(f"Inserted the {table_name} number {fu_nbr}/{tfu_mbr})")
+
         except FileNotFoundError:
             print("The file path does not exist.")
         except ValueError:
             print("Please enter a valid input.")
-        # except Exception as e:
-        #     print(e)
+        except Exception as e:
+            print(e)
 c , conn = connect_db()
 insert_file(c,conn,record_type=select_record_type())
 
 # MAIN INSERTION MENU
-def insert_data_DBC(c, conn):
-
-    print(
-        "--- Starting data insertion ---\n"
-    )
-
-    while True:
-
-        try:
-            inserting_type = int(input(
-                "Supported insertion types:\n"
-                "1. Single record.\n"
-                "2. Multiple records.\n"
-                "3. File.\n"
-                "0. Exit.\n"
-                "Choose insertion type: "
-            ))
-
-            if inserting_type == 0:
-                print("Exiting insertion menu.")
-                break
-
-            elif inserting_type == 1:
-
-                while True:
-
-                    record_type = select_record_type()
-
-                    if record_type is None:
-                        break
-
-                    insert_single_record(
-                        c,
-                        conn,
-                        record_type
-                    )
-
-            elif inserting_type == 2:
-
-                while True:
-
-                    record_type = select_record_type()
-
-                    if record_type is None:
-                        break
-                    else:
-                        insert_multiple_records(
-                            c,
-                            conn,
-                            record_type
-                        )
-
-            elif inserting_type == 3:
-
-                while True:
-
-                    record_type = select_record_type()
-
-                    if record_type is None:
-                        break
-                    else:
-                        insert_file(c,conn,record_type)
-            else:
-                print("Invalid insertion type.")
-
-        except ValueError:
-            print("Please enter a valid number.")
-
-
-# DISCONNECT DATABASE
-def disconnect(conn):
-
-    if conn is not None:
-        conn.close()
-        print("Database connection closed.")
+# def insert_data_DBC(c, conn):
+#
+#     print(
+#         "--- Starting data insertion ---\n"
+#     )
+#
+#     while True:
+#
+#         try:
+#             inserting_type = int(input(
+#                 "Supported insertion types:\n"
+#                 "1. Single record.\n"
+#                 "2. Multiple records.\n"
+#                 "3. File.\n"
+#                 "0. Exit.\n"
+#                 "Choose insertion type: "
+#             ))
+#
+#             if inserting_type == 0:
+#                 print("Exiting insertion menu.")
+#                 break
+#
+#             elif inserting_type == 1:
+#
+#                 while True:
+#
+#                     record_type = select_record_type()
+#
+#                     if record_type is None:
+#                         break
+#
+#                     insert_single_record(
+#                         c,
+#                         conn,
+#                         record_type
+#                     )
+#
+#             elif inserting_type == 2:
+#
+#                 while True:
+#
+#                     record_type = select_record_type()
+#
+#                     if record_type is None:
+#                         break
+#                     else:
+#                         insert_multiple_records(
+#                             c,
+#                             conn,
+#                             record_type
+#                         )
+#
+#             elif inserting_type == 3:
+#
+#                 while True:
+#
+#                     record_type = select_record_type()
+#
+#                     if record_type is None:
+#                         break
+#                     else:
+#                         insert_file(c,conn,record_type)
+#             else:
+#                 print("Invalid insertion type.")
+#
+#         except ValueError:
+#             print("Please enter a valid number.")
+#
+#
+# # DISCONNECT DATABASE
+# def disconnect(conn):
+#
+#     if conn is not None:
+#         conn.close()
+#         print("Database connection closed.")
