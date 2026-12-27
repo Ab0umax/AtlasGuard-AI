@@ -352,7 +352,6 @@ def get_existing_name(c, table, id_column, name_column, message):
         print("ID not found. Please try again.")
 
 
-
 # USER INSERTION
 def insert_user(c):
     u_access_id, u_access_name = get_existing_name(
@@ -570,7 +569,6 @@ def insert_camera(c):
     print("Camera added successfully.")
 
 
-
 # CITIZEN INSERTION
 def insert_citizen(c):
 
@@ -673,7 +671,6 @@ def insert_citizen(c):
     ))
 
     print("Citizen added successfully.")
-
 
 
 # VEHICLE INSERTION
@@ -786,7 +783,6 @@ def insert_vehicle(c):
     print("Vehicle added successfully.")
 
 
-
 # RECORD TYPE DISPATCHER
 RECORD_TYPES = {
     1: ("system user", insert_user,"users"),
@@ -822,7 +818,6 @@ def select_record_type():
             print("Please enter a valid number.")
 
 
-
 # SINGLE RECORD INSERTION
 def insert_single_record(c, conn, record_type):
 
@@ -837,7 +832,6 @@ def insert_single_record(c, conn, record_type):
     except (sqlite3.Error, ValueError) as error:
         conn.rollback()
         print(f"Could not save record: {error}")
-
 
 
 # MULTIPLE RECORDS INSERTION
@@ -883,7 +877,6 @@ def insert_multiple_records(c, conn, record_type):
 
             print(f"Could not save record: {error}")
             print("Please try this record again.")
-
 
 
 #FILE RECORDS INSERTION
@@ -1247,6 +1240,7 @@ def insert_file(c,conn, record_type):
             print("Please enter a valid input.")
         except Exception as e:
             print(e)
+
 
 # MAIN INSERTION MENU
 def insert_data_DBC(c, conn):
