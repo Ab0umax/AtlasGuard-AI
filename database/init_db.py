@@ -821,7 +821,7 @@ def select_record_type():
 # SINGLE RECORD INSERTION
 def insert_single_record(c, conn, record_type):
 
-    record_name, insert_function = RECORD_TYPES[record_type]
+    record_name, insert_function, table_name = RECORD_TYPES[record_type]
 
     try:
         insert_function(c)
@@ -837,7 +837,7 @@ def insert_single_record(c, conn, record_type):
 # MULTIPLE RECORDS INSERTION
 def insert_multiple_records(c, conn, record_type):
 
-    record_name, insert_function = RECORD_TYPES[record_type]
+    rerecord_name, insert_function, table_name = RECORD_TYPES[record_type]
 
     while True:
         try:
