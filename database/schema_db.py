@@ -163,10 +163,29 @@ def create_basec_table():
         conn.commit()
         conn.close()
 
+def if_table_exist(c,table_name):
+    while True:
+        try:
+            c.execute(f'SELECT 1 FROM {table_name}')
+            is_exist =c.fetchone
+            if is_exist is not None:
+                return False
+        except sqlite3.OperationalError:
+            return True
+        except Exception as e:
+            print(e)
+    
+     
+
 def create_new_tables():
     c, conn = connect_db.connect_db()
     try:
-        print("not implemented yet")
+        table_name = input("Table name ?\n\t").strip().lower()
+        is_avalibale =if_table_exist(c,table_name)
+        if is_avalibale:
+            print("not complited yet")
+        elif is_avalibale == False:
+            print(f"That table name \"{table_name}\" taking try other one.")
     except sqlite3.Error as error:
         conn.rollback()
         print(f"Database error: {error}")
@@ -198,3 +217,5 @@ def reset_database():
     finally:
             conn.commit()
             conn.close()
+
+create_new_tables()

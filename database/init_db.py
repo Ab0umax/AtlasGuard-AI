@@ -1,10 +1,13 @@
 import sqlite3
 from datetime import date
 import json
+import os
+import sys
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from utils import qr_generator
 from utils import serial_generator
-
-
+import connect_db
+from frontend.pages import log_in
 #Make sure the current user exists.
 def is_user_exists():
     c, conn = connect_db()
@@ -17,75 +20,7 @@ def is_user_exists():
         raise ValueError("Logged-in user does not exist in database.")
     else:
         return user_id
-
-
-# CREATE TRIGGERS
-def create_trigger():
-    c, conn = connect_db()
-    try:
-        user_id = int(log_in.user())
-        c.executescript(f"""
-            CREATE TRIGGER IF NOT EXISTS adding_user
-            AFTER INSERT ON users
-            BEGIN
-                INSERT INTO recoding_history(
-                    user_id, trigger_messages
-                )
-                VALUES (
-                    {user_id},
-                    'adding ' || NEW.serial_number ||
-                    ' to the users table'
-                );
-            END;
-
-            CREATE TRIGGER IF NOT EXISTS adding_camera
-            AFTER INSERT ON camera
-            BEGIN
-                INSERT INTO recoding_history(
-                    user_id, trigger_messages
-                )
-                VALUES (
-                    {user_id},
-                    'adding ' || NEW.serial_number ||
-                    ' to the camera table'
-                );
-            END;
-
-            CREATE TRIGGER IF NOT EXISTS adding_citizen
-            AFTER INSERT ON citizen
-            BEGIN
-                INSERT INTO recoding_history(
-                    user_id, trigger_messages
-                )
-                VALUES (
-                    {user_id},
-                    'adding ' || NEW.cin ||
-                    ' to the citizen table'
-                );
-            END;
-
-            CREATE TRIGGER IF NOT EXISTS adding_vehicle
-            AFTER INSERT ON vehicle
-            BEGIN
-                INSERT INTO recoding_history(
-                    user_id, trigger_messages
-                )
-                VALUES (
-                    {user_id},
-                    'adding ' || NEW.serial_number ||
-                    ' to the vehicle table'
-                );
-            END;
-        """)
-
-        conn.commit()
-        print("Triggers created successfully.")
-
-    except (ValueError, sqlite3.Error) as error:
-        conn.rollback()
-        print(f"Trigger error: {error}")
-        raise
-
+ 
 
 # GENERAL INPUT HELPERS
 def ask_about_gendr(object_name):
