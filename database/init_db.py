@@ -19,6 +19,74 @@ def is_user_exists():
         return user_id
 
 
+# CREATE TRIGGERS
+def create_trigger():
+    c, conn = connect_db()
+    try:
+        user_id = int(log_in.user())
+        c.executescript(f"""
+            CREATE TRIGGER IF NOT EXISTS adding_user
+            AFTER INSERT ON users
+            BEGIN
+                INSERT INTO recoding_history(
+                    user_id, trigger_messages
+                )
+                VALUES (
+                    {user_id},
+                    'adding ' || NEW.serial_number ||
+                    ' to the users table'
+                );
+            END;
+
+            CREATE TRIGGER IF NOT EXISTS adding_camera
+            AFTER INSERT ON camera
+            BEGIN
+                INSERT INTO recoding_history(
+                    user_id, trigger_messages
+                )
+                VALUES (
+                    {user_id},
+                    'adding ' || NEW.serial_number ||
+                    ' to the camera table'
+                );
+            END;
+
+            CREATE TRIGGER IF NOT EXISTS adding_citizen
+            AFTER INSERT ON citizen
+            BEGIN
+                INSERT INTO recoding_history(
+                    user_id, trigger_messages
+                )
+                VALUES (
+                    {user_id},
+                    'adding ' || NEW.cin ||
+                    ' to the citizen table'
+                );
+            END;
+
+            CREATE TRIGGER IF NOT EXISTS adding_vehicle
+            AFTER INSERT ON vehicle
+            BEGIN
+                INSERT INTO recoding_history(
+                    user_id, trigger_messages
+                )
+                VALUES (
+                    {user_id},
+                    'adding ' || NEW.serial_number ||
+                    ' to the vehicle table'
+                );
+            END;
+        """)
+
+        conn.commit()
+        print("Triggers created successfully.")
+
+    except (ValueError, sqlite3.Error) as error:
+        conn.rollback()
+        print(f"Trigger error: {error}")
+        raise
+
+
 # GENERAL INPUT HELPERS
 def ask_about_gendr(object_name):
     while True:
@@ -374,7 +442,14 @@ def insert_citizen(c):
         else:
             print("Please enter Y, N or U.")
 
-        administration_status = ("active", "inactive", "under_review", "flagged", "suspended", "archived")
+    administration_status = (
+        "active",
+        "inactive",
+        "under_review",
+        "flagged",
+        "suspended",
+        "archived"
+    )
     while True:
         ct_administration_status = input(
             "Citizen administration status:\n"
@@ -587,7 +662,7 @@ def select_record_type():
 # SINGLE RECORD INSERTION
 def insert_single_record(c, conn, record_type):
 
-    record_name, insert_function , table_name = RECORD_TYPES[record_type]
+    record_name, insert_function = RECORD_TYPES[record_type]
 
     try:
         insert_function(c)
@@ -603,7 +678,7 @@ def insert_single_record(c, conn, record_type):
 # MULTIPLE RECORDS INSERTION
 def insert_multiple_records(c, conn, record_type):
 
-    record_name, insert_function , table_name = RECORD_TYPES[record_type]
+    record_name, insert_function = RECORD_TYPES[record_type]
 
     while True:
         try:
@@ -834,46 +909,28 @@ def insert_file(c,conn, record_type):
 
                             if ct_is_alive is not None:
                                 ct_is_alive = str(ct_is_alive).strip().upper()
-                                if ct_is_alive == "U":
-                                    ct_is_alive = None
+                                if ct_is_alive not in ("Y", "N", "U"):
+                                    raise ValueError("Invalid citizen is_alive value. Use Y, N or U.")
                                 if "is_alive" in line:
                                     value[list(line.keys()).index("is_alive")] = ct_is_alive
 
                             if "sex" in line:
                                 value[list(line.keys()).index("sex")] = ct_sex
 
-                            c.execute('SELECT 1 FROM citizen WHERE cin = ?', (ct_cin,))
-                            if c.fetchone() is not None:
-                                q = 4
-                                print('the cin used')
-
-                            if q == 0:
-                                c.execute('SELECT 1 FROM citizen WHERE email = ?', (ct_email,))
-                                if c.fetchone() is not None:
-                                    q = 4
-                                    print('the email used')
-
-                            if q == 0:
-                                c.execute('SELECT 1 FROM citizen WHERE phone_number = ?', (ct_phone_number,))
-                                if c.fetchone() is not None:
-                                    q = 4
-                                    print('the phone number used')
-
-                            if q == 0:
-                                print("Creating citizen QR code...")
-                                ct_qr_code = qr_generator.ct_qr_generator(
-                                    ct_first_name,
-                                    ct_last_name,
-                                    ct_birth_date,
-                                    ct_sex,
-                                    ct_address,
-                                    ct_cin,
-                                    ct_is_alive,
-                                    ct_phone_number,
-                                    ct_email
-                                )
-                                value.append(ct_qr_code)
-                                cols = cols + ", qr_code"
+                            valid_administration_statuses = (
+                                "active", "inactive", "under_review",
+                                "flagged", "suspended", "archived", "regular"
+                            )
+                            ct_administration_status = str(
+                                line.get("administration_status", "regular")
+                            ).strip().lower()
+                            if ct_administration_status not in valid_administration_statuses:
+                                raise ValueError("Invalid citizen administration status.")
+                            if "administration_status" in line:
+                                value[list(line.keys()).index("administration_status")] = ct_administration_status
+                            else:
+                                value.append(ct_administration_status)
+                                cols = cols + ", administration_status"
                                 placeholder = placeholder + ", ?"
 
                         elif table_name == "vehicle":
@@ -972,9 +1029,6 @@ def insert_file(c,conn, record_type):
                                         placeholder = placeholder + ", ?"
                                         break
 
-                        if q == 1:
-                            print("Please enter a file like in the template.")
-                            continue
                         elif q == 2:
                             print("The longitude and latitude camera must be unique.")
                             continue
@@ -1077,3 +1131,9 @@ def insert_data_DBC(c, conn):
         except ValueError:
             print("Please enter a valid number.")
 
+
+# DISCONNECT DATABASE
+def disconnect(conn):
+    if conn is not None:
+        conn.close()
+        print("Database connection closed.")
