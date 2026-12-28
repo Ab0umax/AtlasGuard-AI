@@ -243,18 +243,3 @@ def delete_tables():
         finally:
             conn.commit()
     db.disconnect(conn)
-            
-
-def reset_database():
-    c, conn = db.connect()
-    try:
-        print("not implemented yet")
-    except sqlite3.Error as error:
-        conn.rollback()
-        print(f"Database error: {error}")
-        raise
-    finally:
-        conn.commit()
-    db.disconnect(conn)
-
-reset_database()
