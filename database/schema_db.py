@@ -2,10 +2,10 @@ import sqlite3
 import os
 import sys
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-import connect_db
+import connect_db as db
 
 def create_basec_table():
-    c, conn = connect_db.connect_db()
+    c, conn = db.connect()
 
     try:
         c.executescript("""
@@ -150,8 +150,6 @@ def create_basec_table():
                 FOREIGN KEY (user_id) REFERENCES users(user_id)
             );
         """)
-
-        conn.commit()
         print("Database tables created successfully.")
 
     except sqlite3.Error as error:
@@ -161,7 +159,7 @@ def create_basec_table():
 
     finally:
         conn.commit()
-        conn.close()
+        db.disconnect(conn)
 
 def if_table_exist(c,table_name):
     while True:
@@ -174,40 +172,81 @@ def if_table_exist(c,table_name):
             return True
         except Exception as e:
             print(e)
-    
-     
 
 def create_new_tables():
-    c, conn = connect_db.connect_db()
-    try:
-        table_name = input("Table name ?\n\t").strip().lower()
-        is_avalibale =if_table_exist(c,table_name)
-        if is_avalibale:
-            print("not complited yet")
-        elif is_avalibale == False:
-            print(f"That table name \"{table_name}\" taking try other one.")
-    except sqlite3.Error as error:
-        conn.rollback()
-        print(f"Database error: {error}")
-        raise
-    finally:
+    c, conn = db.connect()
+    while True:
+        try:
+            table_name = input("Table name ?\nEnter 0 to exit.\n\t").strip().lower()
+            if table_name == "0":
+                break
+            is_avalibale = if_table_exist(c,table_name)
+            if is_avalibale:
+                i = 1
+                rows = ""
+                while True :
+                    row_name = input(f"Enter row\'s name number:{i}\n\t")
+                    row_value = input("Enter row\'s type data.\n\t")
+                    row_key = input("Enter row\'s key value.\n"
+                                    "p. PRIMARY KEY\n"
+                                    "any butune. don't have\n\t").upper()
+                    if row_key == "P":
+                        row_key = "PRIMARY KEY"
+                    else:
+                        row_key = ""
+                    row = f"\t{row_name} {row_value} {row_key}"
+                    ctn = input("for add a other row type (y)").upper()
+                    if  ctn == "Y":
+                        i = i+ 1
+                        rows = rows + row + ",\n"
+                        print(rows)
+                        continue
+                    else:
+                        rows = rows + row
+                        break
+                c.executescript(f"""
+                CREATE TABLE {table_name} (
+                {rows}
+                );
+                """)
+            elif is_avalibale == False:
+                print(f"That table name \"{table_name}\" taking try other one.")
+                continue
+        except sqlite3.Error as error:
+            conn.rollback()
+            print(f"Database error: {error}")
+            raise
+        finally:
             conn.commit()
-            conn.close()
+    db.disconnect(conn)
 
 def delete_tables():
-    c, conn = connect_db.connect_db()
-    try:
-        print("not implemented yet")
-    except sqlite3.Error as error:
-        conn.rollback()
-        print(f"Database error: {error}")
-        raise
-    finally:
+    c, conn = db.connect()
+    while True:
+        try:
+            table_name = input("Table name ?\nEnter 0 to exit.\n\t").strip().lower()
+            if table_name == "0":
+                break
+            if  if_table_exist(c,table_name) == False:
+                c.executescript(f"""
+                DROP TABLE {table_name};
+                """)
+                print("deleting table succsus.")
+                continue
+            else:
+                print(f"The table \"{table_name}\" not fonded.")
+                continue
+        except sqlite3.Error as error:
+            conn.rollback()
+            print(f"Database error: {error}")
+            raise
+        finally:
             conn.commit()
-            conn.close()
+    db.disconnect(conn)
+            
 
 def reset_database():
-    c, conn = connect_db.connect_db()
+    c, conn = db.connect()
     try:
         print("not implemented yet")
     except sqlite3.Error as error:
@@ -215,7 +254,7 @@ def reset_database():
         print(f"Database error: {error}")
         raise
     finally:
-            conn.commit()
-            conn.close()
+        conn.commit()
+    db.disconnect(conn)
 
-create_new_tables()
+reset_database()

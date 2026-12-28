@@ -1,14 +1,10 @@
 from pathlib import Path
 import sys
 from nicegui import ui
-
-CURRENT_DIR = Path(__file__).resolve().parent
-PROJECT_ROOT = CURRENT_DIR.parent.parent
-for p in (str(CURRENT_DIR), str(PROJECT_ROOT)):
-    if p not in sys.path:
-        sys.path.insert(0, p)
-
-import log_in
+import os
+import sys
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import auth.log_in as log_in
 import home_ui
 import events
 

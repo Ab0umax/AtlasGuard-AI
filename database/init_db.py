@@ -7,7 +7,7 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from utils import qr_generator
 from utils import serial_generator
 import connect_db
-from frontend.pages import log_in
+from auth import log_in
 #Make sure the current user exists.
 def is_user_exists():
     c, conn = connect_db()

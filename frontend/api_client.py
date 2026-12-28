@@ -5,8 +5,8 @@ from typing import Any, BinaryIO
 import httpx
 
 
-class CityGuardAPIClient:
-    """HTTP client for CityGuard AI FastAPI backend."""
+class AtlasGuardAPIClient:
+    """HTTP client for AtlasGuard AI FastAPI backend."""
 
     def __init__(
         self,
@@ -14,7 +14,7 @@ class CityGuardAPIClient:
         timeout: float = 15.0,
         token: str | None = None,
     ) -> None:
-        self.base_url = (base_url or os.getenv("CITYGUARD_API_URL", "http://127.0.0.1:8000")).rstrip("/")
+        self.base_url = (base_url or os.getenv("AtlasGuard_API_URL", "http://127.0.0.1:8000")).rstrip("/")
         self.timeout = timeout
         self.token = token
 
