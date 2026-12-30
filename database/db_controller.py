@@ -3,6 +3,7 @@ import sys
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import connect_db as db
 from insert import insert_user,insert_camera,insert_citizen,insert_vehicle,insert_single_record,insert_multiple_records,insert_json_file
+import delete
 c,conn = db.connect()
 
 def DBC_main_page(c,conn):
@@ -30,8 +31,9 @@ def DBC_E(c,conn):
     while True:
         try:
             page=int(input("What do you want to do?\n"
-                                "1. search.\n"
-                                "2. insert.\n"
+                                "1. search.\n" \
+                                "2. insert.\n" \
+                                "3. delete'\n" \
                                 "0. exit.\n"
                                 "Choice: "))
             if page == 0:
@@ -40,6 +42,8 @@ def DBC_E(c,conn):
                 print("Uncompleted")
             elif page ==2:
                 DBC_insert_data(c, conn)
+            elif page ==3:
+                delete.delete_row(c,conn)
         except ValueError:
             print("Please enter a valid number.")
         except Exception as e:

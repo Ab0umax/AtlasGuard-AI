@@ -2,7 +2,7 @@ import sqlite3
 
 # CONNECT DATABASE
 def connect():
-    conn = sqlite3.connect("atlasguard.sqlite")
+    conn = sqlite3.connect("database/atlasguard.sqlite")
     conn.execute("PRAGMA foreign_keys = ON;")
     print("Database connection opened.")
     return conn.cursor(), conn

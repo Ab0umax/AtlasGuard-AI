@@ -3,6 +3,7 @@ import os
 import sys
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+
 def create_basec_table(c,conn):
     try:
         c.executescript("""
@@ -214,7 +215,7 @@ def create_new_tables(c,conn):
         finally:
             conn.commit()
 
-def delete_tables(c,conn):
+def drop_tables(c,conn):
     while True:
         try:
             table_name = input("Table name ?\nEnter 0 to exit.\n\t").strip().lower()
