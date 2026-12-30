@@ -1,3 +1,5 @@
+#SHOOLD TO MAKE A LIKE FOR THE FILD
+
 from pathlib import Path
 from uuid import uuid4
 from fastapi import UploadFile, HTTPException
@@ -37,7 +39,8 @@ async def upload_media(file: UploadFile):
 
                 buffer.write(chunk)
 
-    except Exception:
+    except Exception as e:
+        print(e)
         file_path.unlink(missing_ok=True)
         raise
 

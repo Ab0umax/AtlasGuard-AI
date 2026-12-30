@@ -2,11 +2,8 @@ import sqlite3
 import os
 import sys
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-import connect_db as db
 
-def create_basec_table():
-    c, conn = db.connect()
-
+def create_basec_table(c,conn):
     try:
         c.executescript("""
             CREATE TABLE IF NOT EXISTS access (
@@ -26,7 +23,7 @@ def create_basec_table():
                 role_id INTEGER,
                 first_name VARCHAR(50),
                 last_name VARCHAR(50),
-                sex VARCHAR(1) NOT NULL CHECK (sex IN ('M', 'F')),
+                sex VARCHAR(1) CHECK (sex IN ('M', 'F','U')) DEFAULT 'U',
                 CIN VARCHAR(8) NOT NULL UNIQUE,
                 email VARCHAR(50) UNIQUE CHECK (email LIKE '%@%'),
                 phone_number VARCHAR(10) UNIQUE,
@@ -159,7 +156,6 @@ def create_basec_table():
 
     finally:
         conn.commit()
-        db.disconnect(conn)
 
 def if_table_exist(c,table_name):
     while True:
@@ -173,8 +169,7 @@ def if_table_exist(c,table_name):
         except Exception as e:
             print(e)
 
-def create_new_tables():
-    c, conn = db.connect()
+def create_new_tables(c,conn):
     while True:
         try:
             table_name = input("Table name ?\nEnter 0 to exit.\n\t").strip().lower()
@@ -218,10 +213,8 @@ def create_new_tables():
             raise
         finally:
             conn.commit()
-    db.disconnect(conn)
 
-def delete_tables():
-    c, conn = db.connect()
+def delete_tables(c,conn):
     while True:
         try:
             table_name = input("Table name ?\nEnter 0 to exit.\n\t").strip().lower()
@@ -242,4 +235,3 @@ def delete_tables():
             raise
         finally:
             conn.commit()
-    db.disconnect(conn)

@@ -30,9 +30,10 @@ def login_user(serial_number, access_code):
             conn.close()
             print("Database connection closed.")
 
-def user():
-    user_id = 1
-    return user_id
+def user_info():
+    pass
+    return 
+
 def connect_db():
     conn = sqlite3.connect(r"C:\Users\aboub\Documents\programing\project\AtlasGuard-AI\database\atlasguard.sqlite")
     conn.execute("PRAGMA foreign_keys = ON;")
