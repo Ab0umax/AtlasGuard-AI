@@ -1,6 +1,5 @@
-import sqlite3
-import os
-import sys
+import sqlite3 ,os ,sys , backup as bk
+
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 
@@ -222,6 +221,7 @@ def drop_tables(c,conn):
             if table_name == "0":
                 break
             if  if_table_exist(c,table_name) == False:
+                bk.m_back_up()
                 c.executescript(f"""
                 DROP TABLE {table_name};
                 """)

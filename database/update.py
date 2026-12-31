@@ -1,3 +1,4 @@
+import backup as bk
 def update_record(c, conn):
     print('--- Updating data ---')
     while True:
@@ -20,6 +21,7 @@ def update_record(c, conn):
                         set_con = set_con + "," + input("Enter the condation:\n(E.g. user_cin = \'KA852\')\n\t")
                     else:
                         break
+            bk.m_back_up()
             c.execute(f'''UPDATE {table_name} SET {set_con} WHERE {where_con};''')
             conn.commit()
         except Exception as e:

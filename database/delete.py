@@ -1,3 +1,4 @@
+import backup as bk
 def delete_row(c,conn):
     print('--- Starting data deleting ---')
     while True: 
@@ -21,6 +22,7 @@ def delete_row(c,conn):
             configrition = input("Do you want to stop the action?\n(0.for stop/ any key for complet)")
             if configrition == 0:
                 continue
+            bk.m_back_up()
             c.execute(f'DELETE FROM {table_name} WHERE {where_con}')          
             conn.commit
         except Exception as e:
