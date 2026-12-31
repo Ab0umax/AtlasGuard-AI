@@ -1,10 +1,10 @@
 import os
 import sys
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-import connect_db as db
+import connect_db as db ,update, delete,search
 from insert import insert_user,insert_camera,insert_citizen,insert_vehicle,insert_single_record,insert_multiple_records,insert_json_file
-import delete
-c,conn = db.connect()
+
+c,conn = db.connect("atlasguard.sqlite")
 
 def DBC_main_page(c,conn):
     print("====Welcom In Database Controler Main Page====")
@@ -34,6 +34,8 @@ def DBC_E(c,conn):
                                 "1. search.\n" \
                                 "2. insert.\n" \
                                 "3. delete'\n" \
+                                "4. update\n" \
+                                "5. search\n" \
                                 "0. exit.\n"
                                 "Choice: "))
             if page == 0:
@@ -44,6 +46,10 @@ def DBC_E(c,conn):
                 DBC_insert_data(c, conn)
             elif page ==3:
                 delete.delete_row(c,conn)
+            elif page == 4 :
+                update.update_record(c,conn)
+            elif page == 5:
+                search.search(c,conn)
         except ValueError:
             print("Please enter a valid number.")
         except Exception as e:

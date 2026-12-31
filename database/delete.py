@@ -1,34 +1,27 @@
-import sqlite3
-
 def delete_row(c,conn):
+    print('--- Starting data deleting ---')
     while True: 
         try:
-            print('--- Starting data deleting ---')
             table_name = input("which table you want to delete from?\n"
                                "0.Back\n\t")
             
             if table_name == 0 or table_name =="0":
                 break
-
-            row_id = str(input("Enter the ROWID:(Tap \"a\" for the advance opchine)\n\t")).lower().split()
-            if row_id == "a":
-                where_con = input("Enter the condation:" \
-                                "\nE.g. user_cin = 'KA852' AND user_phonr_number = '0656230214'")
-                c.execute(f'SELECT * FROM {table_name} WHERE {where_con}')
-                print(c.fetchall())
-                configrition = input("Do you want to stop the action?\n(0.for stop/ any key for complet)")
-                if configrition == 0:
-                    continue
-                c.execute(f'DELETE FROM {table_name} WHERE {where_con}')
-                continue
-            row_id = int(row_id)
-            c.execute(f'SELECT * FROM {table_name} WHERE ROWID = ?',(row_id,))
+            where_con = input("Enter the condation:" \
+                                "\nE.g. user_cin = 'KA852,\n\t")
+            while True :
+                if str(input("Do you wan to add other condition?(y/n)")).upper().split() == "Y":
+                    where_con = where_con + str(input("Chose an opperiture system.\n(AND/OR...)")).upper().split() + input("Enter the condation:" \
+                                "\n(E.g. user_cin = \'KA852\')\n\t")
+                else:
+                    break
+            c.execute(f'SELECT * FROM {table_name} WHERE {where_con}')
+            
             print(c.fetchall())
             configrition = input("Do you want to stop the action?\n(0.for stop/ any key for complet)")
             if configrition == 0:
                 continue
-            c.execute(f'DELETE FROM {table_name} WHERE ROWID = ?',(row_id,))                
+            c.execute(f'DELETE FROM {table_name} WHERE {where_con}')          
+            conn.commit
         except Exception as e:
             print(e)
-        finally:
-            conn.commit
